@@ -180,3 +180,17 @@
   }, {threshold: 0.35});
   klipler.forEach(function(v){ io.observe(v); });
 })();
+
+/* Harita: Google iframe'i yalniz istekle (gizlilik metni: tiklamadan Google'a baglanti yok). */
+(function(){
+  document.querySelectorAll(".harita-yukle[data-harita]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = document.createElement("iframe");
+      f.src = b.dataset.harita;
+      f.title = "3dartolyemiz atölyesinin Google Haritalar'daki konumu";
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      f.setAttribute("allowfullscreen", "");
+      b.replaceWith(f);
+    });
+  });
+})();

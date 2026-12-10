@@ -531,3 +531,32 @@ h2{font-size:clamp(1.6rem,4vw,2.5rem);}
  .foto-serit img {height:340px;}
  .hero-collage .c3 {max-height:210px;}
 }
+
+/* Google yorumlari (scripts/google-yorumlari.py -> sayfa-uret.py) */
+.yorum-ozet{max-width:760px;margin-bottom:1.5rem;}
+.yorum-ozet p{margin:0 0 1rem;}
+.yorum-dugmeler,.konum-dugmeler{display:flex;flex-wrap:wrap;gap:.75rem;}
+.yorum-dugmeler .btn,.konum-dugmeler .btn{white-space:normal;max-width:100%;text-align:center;}
+.yorum-grid{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr);align-items:start;}
+@media (min-width:640px){.yorum-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (min-width:1024px){.yorum-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.yorum-kart{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:1.25rem 1.35rem;box-shadow:var(--shadow-soft);}
+.yorum-yildiz{color:#F5A623;letter-spacing:.1em;font-size:1.05rem;line-height:1;}
+.yorum-yildiz span{color:var(--line);}
+.yorum-kart blockquote{margin:.7rem 0 .8rem;}
+.yorum-kart blockquote p{margin:0;overflow-wrap:anywhere;}
+.yorum-kart figcaption{font-size:.85rem;color:var(--ink-soft);}
+.yorum-devam{margin-top:1.5rem;}
+.yorum-devam summary{cursor:pointer;font-family:'Baloo 2','Segoe UI',system-ui,sans-serif;font-weight:600;color:var(--brand-dk);padding:.6rem 0;}
+.yorum-devam .yorum-grid{margin-top:1rem;}
+
+/* Konum: harita yalniz istekle yuklenir (gizlilik: tiklamadan Google cerezi yok) */
+.konum{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr);align-items:center;}
+@media (min-width:860px){.konum{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.konum address{font-style:normal;font-weight:600;margin:1rem 0;}
+.harita-kutu{aspect-ratio:4/3;border-radius:var(--radius-card);overflow:hidden;border:1px solid var(--line);background:var(--surface);}
+.harita-kutu iframe{width:100%;height:100%;border:0;display:block;}
+.harita-yukle{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;border:0;cursor:pointer;padding:1rem;text-align:center;font:inherit;color:var(--ink);background:linear-gradient(135deg,rgba(46,196,182,.14),rgba(255,107,74,.10));}
+.harita-yukle strong{font-family:'Baloo 2','Segoe UI',system-ui,sans-serif;font-size:1.2rem;}
+.harita-yukle span{font-size:.85rem;color:var(--ink-soft);}
+.harita-yukle:hover strong,.harita-yukle:focus-visible strong{color:var(--brand-dk);}

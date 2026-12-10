@@ -19,6 +19,7 @@ llms.txt ve nginx'teki eski magaza yonlendirmeleri bu iki dosyadan uretilir.
 """
 from __future__ import annotations
 
+import html
 import io
 import json
 import re
@@ -1043,8 +1044,55 @@ def isaret_doldur(metin: str, ad: str, icerik: str) -> str:
     return metin[:i] + "\n" + icerik + "\n" + metin[j:]
 
 
+GOOGLE_YER = "ChIJnxfXv0BJ0xQRLaCK4up25iE"
+AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos",
+         "Eylül", "Ekim", "Kasım", "Aralık")
+ANA_YORUM_SAYISI = 6
+
+
+def tarih_tr(iso: str) -> str:
+    y, a, g = (int(x) for x in iso.split("-"))
+    return f"{g} {AYLAR[a - 1]} {y}"
+
+
+def yorum_karti(y: dict) -> str:
+    return (f'        <figure class="yorum-kart">\n'
+            f'          <div class="yorum-yildiz" role="img" aria-label="5 üzerinden {y["puan"]} yıldız">'
+            f'{"★" * y["puan"]}<span aria-hidden="true">{"★" * (5 - y["puan"])}</span></div>\n'
+            f'          <blockquote><p>{html.escape(y["metin"])}</p></blockquote>\n'
+            f'          <figcaption>{html.escape(y["ad"])} · <time datetime="{y["tarih"]}">'
+            f'{tarih_tr(y["tarih"])}</time></figcaption>\n'
+            f'        </figure>')
+
+
+def yorumlar_html() -> str:
+    """content/google-yorumlari.json (scripts/google-yorumlari.py yazar). Puan semasi
+    (AggregateRating) bilerek yok: Google, isletmenin kendi sitesindeki kendi yorumlarini
+    zengin sonuca almiyor."""
+    veri = json.load(io.open(KOK / "content" / "google-yorumlari.json", encoding="utf-8"))
+    ys = veri["yorumlar"]
+    ilk, kalan = ys[:ANA_YORUM_SAYISI], ys[ANA_YORUM_SAYISI:]
+    parca = [
+        '      <div class="yorum-ozet reveal">\n'
+        f'        <p>Google İşletme Profilimize yazılan <strong>{len(ys)} yorum</strong> '
+        f'({tarih_tr(veri["alindi"])} itibarıyla). Yorumlar kısaltılmadan, yazıldığı gibi aktarılmıştır.</p>\n'
+        '        <p class="yorum-dugmeler">'
+        f'<a class="btn btn-secondary" href="https://search.google.com/local/reviews?placeid={GOOGLE_YER}" '
+        'target="_blank" rel="noopener">Tüm yorumları Google\'da oku</a> '
+        f'<a class="btn btn-primary" href="https://search.google.com/local/writereview?placeid={GOOGLE_YER}" '
+        'target="_blank" rel="noopener">Google\'da yorum yaz</a></p>\n'
+        '      </div>',
+        '      <div class="yorum-grid">\n' + "\n".join(yorum_karti(y) for y in ilk) + '\n      </div>',
+    ]
+    if kalan:
+        parca.append(f'      <details class="yorum-devam">\n        <summary>Diğer {len(kalan)} yorumu göster</summary>\n'
+                     '        <div class="yorum-grid">\n' + "\n".join(yorum_karti(y) for y in kalan)
+                     + '\n        </div>\n      </details>')
+    return "\n".join(parca)
+
+
 def anasayfa_guncelle() -> None:
-    """index.html'in uretilen alanlari: one cikan urunler, etiket dugmeleri, SSS,
+    """index.html'in uretilen alanlari: one cikan urunler, etiket dugmeleri, SSS, Google yorumlari,
     kategori kartlarindaki fiyat araliklari ve JSON-LD (LocalBusiness, FAQPage, ItemList)."""
     yol = KOK / "index.html"
     metin = io.open(yol, encoding="utf-8").read()
@@ -1059,6 +1107,7 @@ def anasayfa_guncelle() -> None:
                        f'          <p>{c}</p>\n        </details>' for q, c in ANASAYFA_SSS)
            + '\n      </div>')
     metin = isaret_doldur(metin, "SSS", sss)
+    metin = isaret_doldur(metin, "YORUMLAR", yorumlar_html())
     def etiket_fiyat(m):
         value = aralik(m.group(2))
         if value == "Değişken fiyat":
@@ -1165,6 +1214,12 @@ def gizlilik_sayfasi() -> str:
            üyelik alınmaz ve ziyaretiniz sırasında <strong>çerez kullanılmaz</strong>.
            Sayfalarda üçüncü taraf ölçümleme veya reklam betiği çalışmaz; yüklenen
            bütün dosyalar sitenin kendi alan adından gelir.</p>
+
+        <h2>Harita</h2>
+        <p>Ana sayfadaki Google Haritalar kutusu yalnızca <strong>"Haritayı göster"</strong>
+           düğmesine bastığınızda yüklenir. Düğmeye basmadığınız sürece Google'a bağlantı
+           kurulmaz. Bastığınızda harita Google'dan gelir ve Google kendi çerezlerini
+           kullanabilir; bu kısım Google'ın gizlilik koşullarına tabidir.</p>
 
         <h2>Sunucu kayıtları</h2>
         <p>Her web sitesinde olduğu gibi, sayfayı açtığınızda sunucu tarafında teknik
@@ -1348,7 +1403,10 @@ def llms_uret() -> str:
               "- Mimari proje maketi yapılmaz, ölçekli çalışılmaz; araç maketleri genelde 20 cm.",
               "- Ana sayfadaki sayılar (9.000+ basılan parça, 790+ müşteri, 410+ modelleme, 340+ figür) "
               "yaklaşıktır: Instagram mesajlarından ölçülen siparişlerin, telefonla alınan işler için "
-              "işletme sahibinin beyanıyla iki katı. Puan ve yorum sayısı yayımlanmaz.", ""]
+              "işletme sahibinin beyanıyla iki katı.",
+              "- Ana sayfadaki müşteri yorumları Google İşletme Profili'nden (Google Takeout) "
+              "olduğu gibi alınır; yorumcu adı kısaltılır, işletme sahibinin kendi yorumu gösterilmez. "
+              "Google profili: https://maps.google.com/?cid=2442770599090233389", ""]
     return "\n".join(satir)
 
 
