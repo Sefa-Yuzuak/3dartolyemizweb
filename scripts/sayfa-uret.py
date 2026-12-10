@@ -973,6 +973,11 @@ ANASAYFA_SSS = [
     ("Nasıl sipariş verebilirim?",
      "WhatsApp'tan görseli ya da fikrinizi gönderin. Modelleme bitince videosunu atıyoruz; onaylarsanız "
      "kapora alıp baskıya geçiyoruz. Ürün bitince yine video atıyor, kalan tutardan sonra gönderiyoruz."),
+    # Search Console'da yapay zeka modundan "dolandirici mi gercek mi" sorusu geldi (12.2026).
+    ("3dartolyemiz gerçek bir atölye mi, güvenilir mi?",
+     "Evet. Ankara Yenimahalle'deki kendi atölyemizde üretiyoruz; siparişinizi gelip elden teslim "
+     "alabilirsiniz. Müşteri yorumlarımız Google İşletme Profilimizde, üretim videolarımız Instagram "
+     "hesabımızda (@3dartolyemiz). Kaporayı ancak modelin videosunu görüp onayladıktan sonra alıyoruz."),
     ("Fiyatlar neden sitede yazmıyor?",
      "Her ürünü kişiye özel ürettiğimiz için sabit bir fiyatımız yok; boy, detay ve boya işçiliği "
      "fiyatı belirliyor. Görseli ya da fikrinizi WhatsApp'tan gönderin, size özel fiyat teklifi verelim."),
