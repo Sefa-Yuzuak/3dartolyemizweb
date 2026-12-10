@@ -21,6 +21,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://artolyemiz.com/3d-harita-rota-maketi/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://artolyemiz.com/3d-modelleme/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -136,6 +141,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://artolyemiz.com/etiket/3d-harita/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://artolyemiz.com/etiket/anahtarlik/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -192,6 +202,11 @@
   </url>
   <url>
     <loc>https://artolyemiz.com/etiket/taki-kutusu/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://artolyemiz.com/etiket/spor-hediyesi/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -942,6 +957,11 @@
   </url>
   <url>
     <loc>https://artolyemiz.com/urun/love-kaktus-biblo/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://artolyemiz.com/urun/kosu-rotasi-3d-sehir-haritasi/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

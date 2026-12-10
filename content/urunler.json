@@ -23,7 +23,8 @@
   "etiketler": [
    "karakter-figuru",
    "kisiye-ozel-figur",
-   "hediye"
+   "hediye",
+   "spor-hediyesi"
   ],
   "aciklama": "Büyük başlı pop tarzında, forması ve kramponuyla elle boyanmış futbolcu figürü.",
   "ayirt": "Ronaldo ve Messi en çok istenenler; istediğiniz oyuncuyu ve formayı yapıyoruz. Boyalı gönderebiliyoruz ya da boyasız hâlini boya setiyle birlikte kendiniz boyuyorsunuz.",
@@ -145,7 +146,8 @@
   "tur": "anahtarlik",
   "etiketler": [
    "anahtarlik",
-   "hediye"
+   "hediye",
+   "spor-hediyesi"
   ],
   "aciklama": "Formula 1 pilotlarının kısaltma ve numaralı anahtarlıkları: LEC, VER, SAI, ALO, HAM…",
   "ayirt": "Pilotun kısaltması ve numarası takım renkleriyle basılıyor; listede olmayan pilotu da yapıyoruz.",
@@ -168,7 +170,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "spor-hediyesi"
   ],
   "aciklama": "Formula 1 logolu, dört lastik detaylı duvar tipi anahtarlık askısı.",
   "ayirt": "Lastikler askı görevi görüyor; anahtarlar doğrudan lastiklere asılıyor.",
@@ -371,7 +374,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "spor-hediyesi"
   ],
   "aciklama": "Forma temalı, duvara asılabilir 3D baskı çerçeve.",
   "ayirt": "Duvara asılacak bir parça. Asılacağı yere göre ölçü önemliyse ölçüyü baştan alıp modeli ona göre kuruyoruz.",
@@ -2581,6 +2585,24 @@
   "gorsel": "/assets/img/urun/love-kaktus-biblo.webp",
   "alt": "LOVE Kaktüs Biblo — 3dartolyemiz atölyesinde 3D baskı",
   "one_cikan": false,
+  "eski": []
+ },
+ {
+  "slug": "kosu-rotasi-3d-sehir-haritasi",
+  "ad": "Koşu Rotası 3D Şehir Haritası",
+  "kategori": "Maket",
+  "tur": "maket",
+  "etiketler": [
+   "3d-harita",
+   "spor-hediyesi",
+   "toplu-siparis",
+   "hediye"
+  ],
+  "aciklama": "Koşu kulübünün ilk koşu rotası kırmızıyla işlenmiş, sokakları ve parkları kabartma 3D şehir haritası.",
+  "ayirt": "Bina blokları kabartma, parklar yeşil, rota kırmızı ve yükseltili; haritanın üstünde koşucu figürü, alt şeritte kulübün adı ve koşu tarihi var.",
+  "gorsel": "/assets/img/urun/kosu-rotasi-3d-sehir-haritasi.webp",
+  "alt": "Koşu kulübü için kırmızı rotası ve koşucu figürüyle kabartma 3D şehir haritası",
+  "one_cikan": true,
   "eski": []
  }
 ]

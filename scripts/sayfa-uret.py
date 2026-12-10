@@ -279,6 +279,68 @@ SAYFALAR = [
         ],
     },
     {
+        # 12.2026: bir kosu kulubu yoneticisi bu urunu yaptirmak icin Google'da firma
+        # bulamadi. Olculdu: "3d harita baski", "kabartma harita yapimi/fiyatlari",
+        # "strava 3d print map" araniyor; TR'de siparis alan firma cikmiyor (yalniz
+        # yabanci servisler ve ucretsiz uretec araclari). Olgular kulup icin yapilan
+        # haritanin fotografindan: kabartma bloklar, yesil parklar, kirmizi rota,
+        # kosucu figuru, alt seritte kulup adi ve tarih.
+        "slug": "3d-harita-rota-maketi",
+        "title": "3D Harita ve Koşu Rotası Maketi | Kabartma Şehir Haritası",
+        "desc": "Koşu, bisiklet ya da yürüyüş rotanızı kabartma 3D şehir haritasına çeviriyoruz: "
+                "sokaklar, parklar, renkli rota, kulüp adı ve tarih. Türkiye geneli kargo.",
+        "h1": "3D harita ve koşu rotası maketi",
+        "lead": "Koştuğunuz yerin sokaklarını kabartma olarak basıyor, rotanızı renkli bir çizgiyle "
+                "üstüne işliyoruz. Altına kulübünüzün adını ve tarihi yazıyor, isterseniz koşucu "
+                "figürünü de haritanın üstüne yerleştiriyoruz.",
+        "sema": "Service",
+        "sema_ad": "3D kabartma harita ve rota maketi",
+        "bolumler": [
+            {"h2": "Ne yapıyoruz?",
+             "kartlar": [
+                 ("Koşu rotası haritası",
+                  "İlk koşu, yarış ya da maraton rotası: bina blokları kabartma, parklar yeşil, rota "
+                  "kırmızı ve yükseltili. Koşu kulüplerine hatıra ve ödül olarak."),
+                 ("Bisiklet ve yürüyüş rotası",
+                  "Tur, parkur ya da doğa yürüyüşü rotasını aynı yöntemle haritaya işliyoruz."),
+                 ("Anlamlı bir yerin haritası",
+                  "Tanıştığınız mahalle, büyüdüğünüz sokak, evlendiğiniz şehir: rota yerine bir "
+                  "işaretle gösteriyoruz."),
+                 ("Kulüp ve kurum hediyesi",
+                  'Kulüp adı, etkinlik ve tarihle; aynı haritayı ekibin her üyesi için çoğaltıyoruz. '
+                  '<a href="/etiket/toplu-siparis/">Toplu sipariş</a>.'),
+             ]},
+            {"h2": "Örnek çalışma",
+             "urun_kartlari": ["kosu-rotasi-3d-sehir-haritasi"]},
+            {"h2": "Ne göndermeniz gerekiyor?",
+             "liste": ["Rota: Strava ya da Garmin'den GPX dosyası, rota ekranının görüntüsü ya da "
+                       "haritada çizdiğiniz yol.",
+                       "Haritaya girecek bölge: rotanın çevresi mi, bütün mahalle mi?",
+                       "Yazı: kulübün ya da etkinliğin adı ve tarih.",
+                       "Figür isterseniz koşucunun fotoğrafı; figürü fotoğraftan modelliyoruz.",
+                       "Kaç adet olacağı: kulüp üyeleri için çoğaltılacak mı?"]},
+            {"h2": "Nasıl ilerliyoruz?", "liste": SUREC},
+            {"h2": "Fiyat",
+             "p": [TEKLIF + " Fiyatı haritanın boyutu, bölgedeki sokak yoğunluğu, figür ve adet "
+                   "belirliyor. Rotanızı WhatsApp'tan gönderin, size özel teklifi verelim."]},
+        ],
+        "sss": [
+            ("Strava rotamdan 3D harita yapılır mı?",
+             "Evet. Rotayı Strava ya da Garmin'den GPX dosyası olarak dışa aktarıp ya da rota "
+             "ekranının görüntüsünü WhatsApp'tan gönderin; haritaya biz işliyoruz."),
+            ("Koşu kulübümüzün her üyesi için yaptırabilir miyiz?",
+             "Evet. Aynı haritayı kulüp üyeleri için çoğaltıyoruz; her birine isim de "
+             "yazılabiliyor. Adedi yazın, teklifi ona göre verelim."),
+            ("Haritanın üstüne figür eklenebilir mi?",
+             "Evet. Koşucunun fotoğrafından figürünü modelleyip haritanın üstüne yerleştiriyoruz."),
+            ("Yalnız bir yerin haritası olur mu, rota şart mı?",
+             "Rota şart değil. Bir mahallenin ya da şehrin haritasını basıp önemli bir noktayı "
+             "işaretleyebiliyoruz."),
+            ("Ne kadar sürede hazır olur?", SURE),
+            SSS_ODEME,
+        ],
+    },
+    {
         "slug": "3d-modelleme",
         "title": "3D Modelleme Hizmeti | Ankara | 3dartolyemiz",
         "desc": "Elinizde model yoksa sıfırdan tasarlıyoruz. Fikir, fotoğraf ya da ölçüden "
@@ -771,7 +833,9 @@ def urun_sayfasi(u: dict) -> str:
         '\n  <section class="section--alt">\n    <div class="container">\n'
         '      <div class="section-head reveal"><h2>Devamı</h2></div>\n'
         '      <ul class="sayfa-liste reveal">\n'
-        + ('        <li><a href="/3d-baski-maket/">3D baskı maket: araba, motosiklet ve diorama</a></li>\n'
+        + ('        <li><a href="/3d-harita-rota-maketi/">3D harita ve koşu rotası maketi</a></li>\n'
+           if "3d-harita" in u["etiketler"] else
+           '        <li><a href="/3d-baski-maket/">Araba ve motosiklet maketi yaptırma</a></li>\n'
            if u["tur"] in ("maket", "set") or u["slug"] == "kisiye-ozel-araba-standi" else
            '        <li><a href="/kisiye-ozel-3d-figur/">Kişiye özel 3D figür yaptırma</a></li>\n') +
         '        <li><a href="/ankara-3d-baski/">Ankara\'da 3D baskı hizmeti</a></li>\n'
@@ -889,11 +953,12 @@ def urun_dizini(urunler: list) -> str:
         '      <ul class="sayfa-liste reveal">\n'
         '        <li><a href="/ankara-3d-baski/">Ankara\'da 3D baskı hizmeti</a></li>\n'
         '        <li><a href="/kisiye-ozel-3d-figur/">Kişiye özel 3D figür</a></li>\n'
-        '        <li><a href="/3d-baski-maket/">3D baskı maket</a></li>\n'
+        '        <li><a href="/3d-baski-maket/">Araba ve motosiklet maketi</a></li>\n'
+        '        <li><a href="/3d-harita-rota-maketi/">3D harita ve koşu rotası maketi</a></li>\n'
         '        <li><a href="/3d-modelleme/">3D modelleme</a></li>\n'
         '        <li><a href="/dogum-gunu-boyama-atolyesi/">Doğum günü boyama atölyesi</a></li>\n'
         '        <li><a href="/stl-dosyasi-bastirma/">STL dosyası bastırma</a></li>\n'
-        '        <li><a href="/3d-yazici-egitimi/">3D yazıcı eğitimi</a></li>\n'
+        '        <li><a href="/3d-yazici-egitimi/">3D yazıcı kursu</a></li>\n'
         '        <li><a href="/3d-yazici-tamiri-ankara/">Ankara\'da 3D yazıcı tamiri</a></li>\n'
         '      </ul>\n    </div>\n  </section>\n')
     return h + bas + govde + son
@@ -1094,6 +1159,9 @@ def anasayfa_guncelle() -> None:
                     "/3d-yazici-egitimi/"),
                 "3D Yazıcı Tamiri": (
                     "Ankara içinde 3D yazıcı tamiri ve bakımı.", "/3d-yazici-tamiri-ankara/"),
+                "3D Harita ve Koşu Rotası Maketi": (
+                    "Koşu, bisiklet ya da yürüyüş rotasının işlendiği kabartma 3D şehir haritası; "
+                    "kulüp adı, tarih ve figürle. Kişiye özel fiyat teklifi.", "/3d-harita-rota-maketi/"),
                 "STL Dosyasından Baskı": (
                     "STL, 3MF ya da OBJ dosyasından baskı; dosya yoksa modelleme.", "/stl-dosyasi-bastirma/"),
             }
@@ -1105,7 +1173,8 @@ def anasayfa_guncelle() -> None:
                 o["itemOffered"]["url"] = ALAN + yol_
                 if ad not in mevcut:
                     veri["hasOfferCatalog"]["itemListElement"].append(o)
-            for k in ("3D yazıcı eğitimi", "3D yazıcı tamiri", "STL dosyası baskısı", "anahtarlık",
+            for k in ("3D yazıcı eğitimi", "3D yazıcı tamiri", "STL dosyası baskısı", "3D kabartma harita",
+                      "koşu rotası haritası", "anahtarlık",
                       "pasta süsü", "evcil hayvan figürü"):
                 if k not in veri["knowsAbout"]:
                     veri["knowsAbout"].append(k)
