@@ -14,7 +14,7 @@ sure ve surec) yaziyor; sahibin ayrica teyit ettikleri: Panora AVM atolyesi
 bitti, egitim ve Ankara ici yazici tamiri suruyor, STL getirilirse basiliyor.
 
 Urunler content/urunler.json, etiketler content/etiketler.json'dadir: katalog,
-urun ve etiket sayfalari, ana sayfanin one cikanlari, fiyat tablolari,
+urun ve etiket sayfalari, ana sayfanin one cikanlari,
 llms.txt ve nginx'teki eski magaza yonlendirmeleri bu iki dosyadan uretilir.
 """
 from __future__ import annotations
@@ -36,28 +36,18 @@ ALAN = "https://artolyemiz.com"
 TEL = "https://wa.me/905441885744?text=Merhaba%2C%20siteniz%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum"
 
 # --------------------------------------------------------------------- urun verisi
-# Fiyatlar araliktir (sahibin istegi: "araligi genis tut"). Aralik, 08.10.2026'da
-# Instagram mesajlarinda musteriye verilen fiyatlardan genisletilerek yazildi;
-# ornek: 20 cm kisiye ozel boyali figur kisi basi 2.400-3.750 TL, 20 cm plaka ve
-# platform dahil motor/araba maketi 3.500-4.750 TL (Haz-Eki 2026).
-
-
-def tl(n: int) -> str:
-    return f"{n:,}".replace(",", ".")
+# Urun fiyati sitede YAZILMAZ (sahibin karari, 10.12.2026): her is kisiye ozel,
+# musteriye ayri teklif veriliyor; sitedeki rakamlar gercek tekliflerin altinda
+# kaliyordu. Yerine TEKLIF notu ve WhatsApp'tan teklif iste dugmesi gosterilir.
+TEKLIF = "Kişiye özel ürün olduğu için lütfen fiyat teklifi alınız."
 
 
 def urunleri_oku() -> list:
     urunler = json.load(io.open(KOK / "content" / "urunler.json", encoding="utf-8"))
     for u in urunler:
-        alt_, ust = u["fiyat"]
-        if not 0 < alt_ < ust:
-            raise SystemExit(f"{u['slug']}: fiyat araligi gecersiz {u['fiyat']}")
-        aralik_ = f"{tl(alt_)} – {tl(ust)} TL"
-        u["fiyat_metni"] = f"Yaklaşık {aralik_}" + (" / adet" if u["adet"] else "")
-        u["fiyat_kucuk"] = ("adet başına " if u["adet"] else "") + f"yaklaşık {aralik_}"
         u["kart_gorsel"] = u["gorsel"].replace(".webp", "-sm.webp")
-        u["not"] = ("Kesin fiyat ölçü ve detaya göre netleşir · fotoğraf kendi üretimimizden bir örnektir"
-                    if u.get("uretim_notu") else "Kesin fiyat ölçü ve detaya göre netleşir · görsel temsilidir")
+        u["not"] = ("Fotoğraf kendi üretimimizden bir örnektir"
+                    if u.get("uretim_notu") else "Görsel temsilidir")
         u["wa"] = wa_link(u["ad"], f"{ALAN}/urun/{u['slug']}/")
         for yol in (u["gorsel"], u["kart_gorsel"]):
             if not (KOK / yol.lstrip("/")).exists():
@@ -77,21 +67,6 @@ for _u in URUNLER:
 
 def etiket_urunleri(slug: str) -> list:
     return [u for u in URUNLER if slug in u["etiketler"]]
-
-
-def aralik(etiket: str) -> str:
-    """Etiketteki urunlerin fiyat araligi: '1.000 – 4.750 TL'. Elle yazilmaz."""
-    # Ana hizmet kartlarinda sahibin guncelledigi baslangic araliklari.
-    # Hediyelik/dekor ve toplu sipariste tek bir rakam anlami olmadigi icin
-    # degisken fiyat olarak gosterilir; kesin teklif WhatsApp'tan verilir.
-    if etiket == "kisiye-ozel-figur":
-        return "1.500 – 6.500 TL"
-    if etiket in ("araba-maketi", "motosiklet-maketi"):
-        return "2.500 – 8.500 TL"
-    if etiket in ("anahtarlik", "toplu-siparis", "ev-dekor"):
-        return "Değişken fiyat"
-    us = etiket_urunleri(etiket)
-    return f"{tl(min(u['fiyat'][0] for u in us))} – {tl(max(u['fiyat'][1] for u in us))} TL"
 
 
 # --------------------------------------------------------------------- icerik
@@ -166,12 +141,10 @@ SAYFALAR = [
                  '<a href="/3d-yazici-egitimi/">3D yazıcı eğitimi</a> ve '
                  '<a href="/3d-yazici-tamiri-ankara/">Ankara içi 3D yazıcı tamiri</a>',
              ]},
-            {"h2": "Yaklaşık fiyat aralıkları",
-             "p": ["Aşağıdaki aralıklar katalogdaki çalışmalardan hesaplanıyor; ölçü, detay ve boyaya "
-                   "göre değişir. Kesin fiyat için ürün görselini WhatsApp'tan gönderin, birlikte netleştirelim."],
-             "etiket_fiyatlari": ["kisiye-ozel-figur", "araba-maketi", "motosiklet-maketi",
-                                  "evcil-hayvan-figuru", "anahtarlik", "pasta-susu",
-                                  "kendin-boya-seti", "ev-dekor"]},
+            {"h2": "Fiyat",
+             "p": [TEKLIF + " Her işi ölçüsüne, detayına ve boyasına göre ayrı fiyatlıyoruz. "
+                   "Ürün görselini, fotoğrafı ya da fikrinizi WhatsApp'tan gönderin, size özel "
+                   "teklifi hemen verelim."]},
         ],
         "sss": [
             ("Ankara'da elden teslim alabilir miyim?",
@@ -189,7 +162,7 @@ SAYFALAR = [
         "slug": "kisiye-ozel-3d-figur",
         "title": "Figür Yaptırma | Fotoğraftan Kişiye Özel 3D Figür | Ankara",
         "desc": "Fotoğraftan kişiye özel 3D figür: kişi, aile, evcil hayvan ve karakter. Elle boyama, "
-                f"yaklaşık {aralik('kisiye-ozel-figur')}. Ankara'da üretim, Türkiye geneli kargo.",
+                "kişiye özel fiyat teklifi. Ankara'da üretim, Türkiye geneli kargo.",
         "h1": "Kişiye özel 3D figür yaptırma",
         "lead": "Bir fotoğraf yeterli. Kişiyi, evcil hayvanı ya da sevdiğiniz karakteri modelleyip "
                 "basıyor, elle boyayıp gönderiyoruz.",
@@ -219,13 +192,6 @@ SAYFALAR = [
                                "kisiye-ozel-kedi-figuru", "pop-tarzi-futbolcu-figuru",
                                "kisiye-ozel-anime-karakter-figuru", "evcil-hayvan-anahtarlik",
                                "artopop-kendin-boya-kutusu", "samuray-bustu-figuru"]},
-            {"h2": "Katalogdan yaklaşık fiyat örnekleri",
-             "p": ["Bunlar daha önce ürettiğimiz işlerin yaklaşık fiyatları. Ölçü, detay ve boya "
-                   "miktarı değiştikçe tutar da değişiyor."],
-             "fiyat_urunleri": ["artopop-kendin-boya-kutusu", "pop-tarzi-futbolcu-figuru",
-                                "kisiye-ozel-artopop-aile-figuru", "kisiye-ozel-kopek-figuru",
-                                "kisiye-ozel-kedi-figuru", "kisiye-ozel-anime-karakter-figuru",
-                                "samuray-bustu-figuru", "minecraft-warden-figuru"]},
             {"h2": "Nasıl ilerliyoruz?",
              "liste": SUREC},
         ],
@@ -237,10 +203,10 @@ SAYFALAR = [
              "Evet, figürleri elle boyayıp gönderiyoruz. Kendiniz boyamak isterseniz boyanmamış "
              "hâliyle de hazırlayabiliyoruz."),
             ("Figür yaptırmak ne kadar tutar?",
-             f"Kişiye özel figürler yaklaşık {aralik('kisiye-ozel-figur')} arasında. En çok istenen "
-             "20 cm elle boyalı kişi figürü bu aralığın ortasında kalıyor; boyasız gönderip boyaları "
-             "kutuya eklediğimiz seçenek daha uygun. Fiyat boyuta, detaya ve boya işçiliğine göre "
-             "değişiyor; kesin tutarı görseli gönderdiğinizde netleştiriyoruz."),
+             "Her figür kişiye özel modellendiği için sabit bir fiyatımız yok. Fiyatı boy, kişi "
+             "sayısı, detay ve boya işçiliği belirliyor; boyasız gönderip boyaları kutuya "
+             "eklediğimiz seçenek daha uygun. Fotoğrafı WhatsApp'tan gönderin, size özel fiyat "
+             "teklifi verelim."),
             ("Figürler kaç santim oluyor?",
              "Kişi figürlerini genelde 15-20 cm yapıyoruz; anahtarlık boyu 5-7 cm. 3 cm gibi çok "
              "küçük ve detaylı işler reçineyle basılıyor, o da maliyeti artırıyor."),
@@ -254,7 +220,7 @@ SAYFALAR = [
         "slug": "3d-baski-maket",
         "title": "3D Baskı Maket | Araba, Motosiklet ve Diorama | Ankara",
         "desc": "Fotoğraftan araba ve motosiklet maketi, plakası ve platformuyla; diorama ve araç "
-                f"standı. Elle boyama, yaklaşık {aralik('araba-maketi')}. Türkiye geneli kargo.",
+                "standı. Elle boyama, kişiye özel fiyat teklifi. Türkiye geneli kargo.",
         "h1": "3D baskı maket: araba, motosiklet ve diorama",
         "lead": "Arabanızın ya da motosikletinizin fotoğrafından maketini modelliyor, basıyor ve "
                 "elle boyuyoruz. Sahne kurgulu dioramalar ve isimli masaüstü araç standları da yapıyoruz.",
@@ -290,24 +256,19 @@ SAYFALAR = [
              "p": ['Maketlerin çoğunda PLA kullanıyoruz: boyayı iyi tutuyor, renk seçeneği geniş. '
                    'Malzemeyi yine de işin gereğine göre seçiyoruz; seçenekler '
                    '<a href="/ankara-3d-baski/">Ankara 3D baskı sayfasında</a> yazılı.']},
-            {"h2": "Yaklaşık fiyatlar",
-             "p": [f"20 cm araba ve motosiklet maketi, plaka ve platform dahil, yaklaşık "
-                   f"{aralik('motosiklet-maketi')} arasında. Modeli çok detaylı araçlarda ve "
-                   "dioramalarda üst sınıra çıkıyor. Aşağıdakiler katalogdaki çalışmaların yaklaşık "
-                   "fiyatları."],
-             "fiyat_urunleri": ["cub-motosiklet-maketi", "renault-megane-araba-maketi",
-                                "off-road-arazi-araci-maketi", "cupra-araba-maketi-dioramali",
-                                "nostaljik-klasik-araba-maketi", "detayli-motosiklet-maketi",
-                                "kisiye-ozel-araba-standi"]},
+            {"h2": "Fiyat",
+             "p": [TEKLIF + " Her maket aracın kendisinden modellendiği için fiyatı aracın "
+                   "detayı, diorama ve yazı istekleri ile boya işçiliği belirliyor. Aracınızın "
+                   "fotoğrafını WhatsApp'tan gönderin, size özel teklifi verelim."]},
         ],
         "sss": [
             ("Kendi arabamın maketini yaptırabilir miyim?",
              "Evet. Aracınızın fotoğrafından modeli hazırlıyor, basıyor ve detaylı boyuyoruz. "
              "Önizlemeyi onayladıktan sonra üretime geçiyoruz."),
             ("Araba maketi ne kadar?",
-             f"20 cm araba ve motosiklet maketi, plaka ve platform dahil, yaklaşık "
-             f"{aralik('araba-maketi')} arasında; katalogdaki maketlerin yaklaşık fiyatları bu "
-             "sayfadaki tabloda. Fiyat aracın detayına göre değişiyor."),
+             "Her maket kişiye özel modellendiği için sabit bir fiyatımız yok; fiyatı aracın "
+             "detayı, platform ve yazı istekleri ile boya işçiliği belirliyor. Aracınızın "
+             "fotoğrafını gönderin, size özel fiyat teklifi verelim."),
             ("Mimari ya da ölçekli maket yapıyor musunuz?",
              "Hayır. Mimari proje maketi yapmıyoruz, ölçekli (1/24, 1/50 gibi) de çalışmıyoruz. "
              "Araba ve motosiklet maketlerini toplam boyu genelde 20 cm olacak şekilde üretiyoruz."),
@@ -416,7 +377,7 @@ SAYFALAR += [
         "slug": "stl-dosyasi-bastirma",
         "title": "STL Dosyası Bastırma | Ankara 3D Baskı Hizmeti | 3dartolyemiz",
         "desc": "Elinizdeki STL, 3MF ya da OBJ dosyasını Ankara'da basıyoruz; dosyanız yoksa modeli "
-                "biz çıkarıyoruz. Fiyat ağırlığa göre, boyama ayrıca. Türkiye geneli kargo.",
+                "biz çıkarıyoruz. Dosyayı görüp fiyat teklifi veriyoruz. Türkiye geneli kargo.",
         "h1": "STL dosyası bastırma",
         "lead": "Kendi 3D dosyanızı getirirseniz doğrudan basıyoruz. Getirmezseniz sorun değil: "
                 "fotoğraftan ya da fikirden modeli biz çıkarıyoruz.",
@@ -426,9 +387,10 @@ SAYFALAR += [
             {"h2": "Dosyanız varsa",
              "p": ["STL, 3MF ya da OBJ dosyanızı WhatsApp'tan gönderin; boyutu, rengi ve boyalı mı "
                    "olacağını yazın. Dosyayı kontrol edip fiyatı ve süreyi söylüyoruz.",
-                   "Fiyat baskının ağırlığına göre: gram başına yaklaşık 2,5 – 5 TL. Boyama "
-                   "isterseniz boyama ücreti ayrıca ekleniyor. Çok küçük ve ince detaylı parçaları "
-                   "reçineyle basıyoruz, o da maliyeti artırıyor."]},
+                   "Gram başına fiyat değişken: malzemeye, baskı kalitesine ve parçanın "
+                   "zorluğuna göre değişiyor. Boyama isterseniz boyama ücreti ayrıca ekleniyor. "
+                   "Çok küçük ve ince detaylı parçaları reçineyle basıyoruz, o da maliyeti "
+                   "artırıyor. Lütfen dosyanızı gönderip fiyat teklifi alınız."]},
             {"h2": "Dosyanız yoksa",
              "p": ['Elinizde yalnız bir fotoğraf ya da fikir varsa <a href="/3d-modelleme/">modeli '
                    "biz çıkarıyoruz</a>. Modelin videosunu gönderiyoruz, onaylarsanız baskıya "
@@ -444,8 +406,9 @@ SAYFALAR += [
             ("Hangi dosya biçimlerini basıyorsunuz?",
              "STL, 3MF ve OBJ. Dosyanızı gönderdiğinizde baskıya uygun mu diye kontrol ediyoruz."),
             ("STL baskı fiyatı nasıl hesaplanıyor?",
-             "Baskının ağırlığına göre, gram başına yaklaşık 2,5 – 5 TL. Boyama ve reçine baskı "
-             "ayrıca fiyatlanıyor; kesin tutarı dosyayı gördüğümüzde söylüyoruz."),
+             "Gram başına fiyat değişken; malzemeye, kaliteye ve parçanın zorluğuna göre "
+             "belirleniyor. Boyama ve reçine baskı ayrıca fiyatlanıyor. Dosyayı gördüğümüzde "
+             "fiyat teklifi veriyoruz."),
             ("Dosyam yok, ne yapmalıyım?",
              "Fotoğrafı ya da fikri gönderin, modeli biz çıkaralım. Modelin videosunu onayınıza sunuyoruz."),
             ("Teslimat ne kadar sürer?", SURE),
@@ -455,7 +418,7 @@ SAYFALAR += [
         "slug": "3d-yazici-egitimi",
         "title": "3D Yazıcı Eğitimi | Online ve Ankara'da Yüz Yüze | 3dartolyemiz",
         "desc": "3D yazıcı kullanımı, baskı ayarları, boyama teknikleri ve 3D baskıyla iş kurma "
-                "eğitimi. Online ya da Ankara'da yüz yüze; saatlik yaklaşık 1.250 – 3.000 TL.",
+                "eğitimi. Online ya da Ankara'da yüz yüze; konuya göre fiyat teklifi veriyoruz.",
         "h1": "3D yazıcı eğitimi",
         "lead": "Yazıcıyı aldınız ama verim alamıyor musunuz, ya da 3D baskıyla iş kurmak mı "
                 "istiyorsunuz? Kendi atölyemizde her gün yaptığımız işi birebir anlatıyoruz.",
@@ -479,11 +442,10 @@ SAYFALAR += [
                    "bağlanıp ekran üzerinden yapıyoruz. Ankara'daysanız yüz yüze de çalışabiliyoruz.",
                    "Kurum ve şirketlere de eğitim veriyoruz; kişi sayısını ve konuyu yazın, programı "
                    "birlikte çıkaralım."]},
-            {"h2": "Yaklaşık ücretler",
-             "tablo": {"basliklar": ["Eğitim", "Yaklaşık ücret"],
-                       "satirlar": [["Birebir eğitim, saatlik", "1.250 – 3.000 TL"],
-                                    ["Boyama teknikleri, grup organizasyonu (2-2,5 saat)",
-                                     "5.000 – 10.000 TL"]]}},
+            {"h2": "Ücret",
+             "p": ["Saatlik ücret değişken: konuya, süreye, kişi sayısına ve online ya da yüz "
+                   "yüze olmasına göre belirleniyor. Lütfen ne öğrenmek istediğinizi yazıp "
+                   "fiyat teklifi alınız."]},
         ],
         "sss": [
             ("Eğitim kaç saat sürüyor?",
@@ -676,15 +638,6 @@ def bolum_uret(b: dict) -> str:
         p.append('    <div class="product-grid">')
         p += [urun_karti(URUN[sl]) for sl in b["urun_kartlari"]]
         p.append("    </div>")
-    if b.get("etiket_fiyatlari"):
-        b = dict(b, tablo={"basliklar": ["Ürün türü", "Yaklaşık fiyat"], "satirlar": [
-            [f'<a href="/etiket/{e}/">{ETIKET[e]["ad"]}</a>',
-             aralik(e) + (" / adet" if e == "anahtarlik" else "")] for e in b["etiket_fiyatlari"]]})
-    if b.get("fiyat_urunleri"):
-        # Fiyat TEK kaynaktan (content/urunler.json); burada elle yazilmaz.
-        b = dict(b, tablo={"basliklar": ["Çalışma", "Yaklaşık fiyat"], "satirlar": [
-            [f'<a href="/urun/{sl}/">{URUN[sl]["ad"]}</a>', URUN[sl]["fiyat_metni"].replace("Yaklaşık ", "")]
-            for sl in b["fiyat_urunleri"]]})
     if b.get("tablo"):
         t = b["tablo"]
         p.append('    <div class="fiyat-tablo reveal"><table>')
@@ -741,7 +694,7 @@ def govde_uret(s: dict) -> str:
       <div class="section-head reveal"><h2>Diğer hizmetlerimiz</h2></div>
       <ul class="sayfa-liste reveal">
 {digerleri}
-        <li><a href="/urun/">Ürün kataloğu ve yaklaşık fiyatlar</a></li>
+        <li><a href="/urun/">Ürün kataloğu</a></li>
       </ul>
     </div>
   </section>''')
@@ -769,18 +722,16 @@ def urun_sayfasi(u: dict) -> str:
          # eksik olan urun tanimlayicisiydi. Slug urunun kendi kimligi.
          "sku": u["slug"],
          "@id": url + "#urun", "mainEntityOfPage": url},
-        # Yaklaşık özel üretim bütçesi bir satış teklifi değildir. Gerçek fiyatlı
-        # teklif/varyant yokken AggregateOffer, stok veya müşteri puanı üretmeyiz.
-        # Product açıklayıcı kalır; Google ürün zengin sonucu uygunluğu beklenmez.
+        # Fiyat yazilmadigi icin (kisiye ozel teklif) Offer, stok veya musteri puani
+        # uretmeyiz. Product aciklayici kalir; urun zengin sonucu beklenmez.
     ]
-    fk = u["fiyat_metni"].replace("Yaklaşık ", "")
-    baslik = ilk_sigan([f"{u['ad']} | Yaklaşık {fk} | 3dartolyemiz", f"{u['ad']} | Yaklaşık {fk}",
+    baslik = ilk_sigan([f"{u['ad']} | Kişiye Özel 3D Baskı | 3dartolyemiz",
                         f"{u['ad']} | 3dartolyemiz", u["ad"]], BASLIK_SINIR)
     aciklama = ilk_sigan([
-        f"{u['ad']}: {u['aciklama']} Fiyatı {u['fiyat_kucuk']}. Ankara'da üretim, Türkiye geneli kargo.",
-        f"{u['ad']}: {u['aciklama']} Fiyatı {u['fiyat_kucuk']}.",
-        f"{u['aciklama']} Fiyatı {u['fiyat_kucuk']}.",
-        f"{u['ad']}, fiyatı {u['fiyat_kucuk']}. Ankara'da üretim, Türkiye geneli kargo."], ACIKLAMA_SINIR[1])
+        f"{u['ad']}: {u['aciklama']} Ankara'da üretim, Türkiye geneli kargo; kişiye özel fiyat teklifi.",
+        f"{u['ad']}: {u['aciklama']} Ankara'da üretim, Türkiye geneli kargo.",
+        f"{u['ad']}: {u['aciklama']}",
+        f"{u['aciklama']}"], ACIKLAMA_SINIR[1])
     h = head_yap(baslik, aciklama, url, semalar, og_baslik=u["ad"], og_gorsel=u["gorsel"])
 
     govde = (
@@ -798,14 +749,14 @@ def urun_sayfasi(u: dict) -> str:
         'width="900" height="1200" loading="eager" fetchpriority="high" decoding="async">\n'
         '        <div class="urun-bilgi">\n'
         '          <span class="tag">' + u["kategori"] + '</span>\n'
-        '          <div class="price-badge">' + u["fiyat_metni"] + '</div>\n'
+        '          <div class="price-badge price-badge--teklif">' + TEKLIF + '</div>\n'
         '          <span class="price-note">' + u["not"] + '</span>\n'
         '          <p>Ankara\'daki atölyemizde üretiliyor. Ankara içi elden teslim, Türkiye geneli '
         'kargo. Genellikle 3-7 gün içinde hazırlanıyor.</p>\n'
         '          <p>Aynı ürünü farklı ölçü, renk ya da kişiye özel detayla da yapabiliyoruz. '
         'Ne istediğinizi yazın, birlikte netleştirelim.</p>\n'
         '          <div class="hero-ctas"><a class="btn btn-primary" href="' + u["wa"] + '" target="_blank" rel="noopener">'
-        'WhatsApp\'tan fiyat al</a>' + instagram_dugmesi() + '</div>\n'
+        'WhatsApp\'tan fiyat teklifi al</a>' + instagram_dugmesi() + '</div>\n'
         '          <ul class="etiketler" aria-label="Etiketler">'
         + "".join(f'<li><a href="/etiket/{e}/">{ETIKET[e]["ad"]}</a></li>' for e in u["etiketler"])
         + '</ul>\n'
@@ -821,7 +772,7 @@ def urun_sayfasi(u: dict) -> str:
            if u["tur"] in ("maket", "set") or u["slug"] == "kisiye-ozel-araba-standi" else
            '        <li><a href="/kisiye-ozel-3d-figur/">Kişiye özel 3D figür yaptırma</a></li>\n') +
         '        <li><a href="/ankara-3d-baski/">Ankara\'da 3D baskı hizmeti</a></li>\n'
-        '        <li><a href="/urun/">Tüm ürün kataloğu ve yaklaşık fiyatlar</a></li>\n'
+        '        <li><a href="/urun/">Tüm ürün kataloğu</a></li>\n'
         '      </ul>\n    </div>\n  </section>\n')
     return h + bas + govde + son
 
@@ -849,7 +800,6 @@ def urun_karti(u: dict) -> str:
         '          <div class="product-body">\n'
         '            <h3><a href="/urun/' + u["slug"] + '/">' + u["ad"] + '</a></h3>\n'
         '            <p>' + u["aciklama"] + '</p>\n'
-        '            <div class="price-badge">' + u["fiyat_metni"] + '</div>\n'
         '            <span class="price-note">' + u["not"] + '</span>\n'
         '          </div>\n'
         '        </div>')
@@ -875,9 +825,9 @@ def urun_dizini(urunler: list) -> str:
              {"@type": "ListItem", "position": i, "url": f"{ALAN}/urun/{u['slug']}/"}
              for i, u in enumerate(urunler, 1)]},
     ]
-    baslik = f"3D Baskı Ürünleri ve Fiyatları | {len(urunler)} Çalışma | 3dartolyemiz"
+    baslik = f"3D Baskı Ürünleri | {len(urunler)} Kişiye Özel Çalışma | 3dartolyemiz"
     aciklama = (f"Ankara'da ürettiğimiz {len(urunler)} 3D baskı çalışması: figür, maket, anahtarlık, "
-                "pasta süsü, boyama seti ve ev dekoru, yaklaşık fiyatlarıyla.")
+                "pasta süsü, boyama seti ve ev dekoru. Kişiye özel fiyat teklifi.")
     h = head_yap(baslik, aciklama, url, semalar, og_baslik=f"3D baskı ürünleri ({len(urunler)} çalışma)")
 
 
@@ -893,10 +843,9 @@ def urun_dizini(urunler: list) -> str:
         us = etiket_urunleri(e["slug"])
         sec = [u for u in us if u["slug"] not in gosterilen][:4]
         gosterilen |= {u["slug"] for u in sec}
-        adet = " / adet" if e["slug"] == "anahtarlik" else ""
         gruplar.append(
             f'      <div class="section-head reveal katalog-grup"><h2>{e["ad"]}</h2>'
-            f'<p>{len(us)} çalışma · yaklaşık {aralik(e["slug"])}{adet}</p></div>\n'
+            f'<p>{len(us)} çalışma</p></div>\n'
             '      <div class="product-grid">\n' + "\n".join(urun_karti(u) for u in sec) + '\n      </div>\n'
             f'      <p class="katalog-tumu"><a class="btn btn-secondary" href="/etiket/{e["slug"]}/">'
             f'Tümünü gör: {e["ad"]} ({len(us)})</a></p>')
@@ -906,11 +855,11 @@ def urun_dizini(urunler: list) -> str:
         '  <section class="hero hero--sayfa">\n    <div class="container">\n'
         '      <nav class="kirinti" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> '
         '<span>Ürünler</span></nav>\n'
-        '      <h1>3D baskı ürünleri ve fiyatları</h1>\n'
+        '      <h1>3D baskı ürünleri</h1>\n'
         '      <p class="lead">Ankara Yenimahalle\'deki atölyemizde ürettiğimiz '
         + str(len(urunler)) + ' çalışma. Hepsi siparişe göre üretiliyor; ölçü, renk ve '
-        'kişiselleştirme isteğe göre değişebilir. Fiyatlar yaklaşıktır ve ürünün kendi '
-        'sayfasında yazılı; kesin tutar ölçü ve detaya göre netleşir.</p>\n'
+        'kişiselleştirme isteğe göre değişebilir.</p>\n'
+        '      <p class="price-badge price-badge--teklif">' + TEKLIF + '</p>\n'
         '    </div>\n  </section>\n\n'
         '  <section>\n    <div class="container">\n'
         '      <div class="section-head reveal"><h2>En çok sorulanlar</h2></div>\n'
@@ -974,14 +923,13 @@ def etiket_sayfasi(e: dict) -> str:
          "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{ALAN}/urun/{u['slug']}/"}
                              for i, u in enumerate(us, 1)]},
     ]
-    fiyat = aralik(e["slug"]) + (" / adet" if e["slug"] == "anahtarlik" else "")
-    baslik = ilk_sigan([f"{e['ad']} | {len(us)} Model, Yaklaşık {fiyat} | 3dartolyemiz",
-                        f"{e['ad']} | {len(us)} Model, Yaklaşık {fiyat}",
-                        f"{e['ad']} | {len(us)} Model ve Fiyatları | Ankara",
-                        f"{e['ad']} Modelleri ve Fiyatları"], BASLIK_SINIR)
+    baslik = ilk_sigan([f"{e['ad']} | {len(us)} Model, Kişiye Özel | 3dartolyemiz",
+                        f"{e['ad']} | {len(us)} Model | Ankara 3D Baskı",
+                        f"{e['ad']} | {len(us)} Model | 3dartolyemiz",
+                        f"{e['ad']} Modelleri"], BASLIK_SINIR)
     ilk_cumle = e["giris"].split(". ")[0].rstrip(".") + "."
-    aciklama = ilk_sigan([f"{e['giris']} Yaklaşık {fiyat}.", f"{ilk_cumle} {len(us)} model, yaklaşık {fiyat}.",
-                          f"{e['ad']}: {len(us)} model, yaklaşık {fiyat}. Ankara'da üretim, Türkiye geneli kargo."],
+    aciklama = ilk_sigan([e["giris"], f"{ilk_cumle} {len(us)} model; kişiye özel fiyat teklifi.",
+                          f"{e['ad']}: {len(us)} model. Ankara'da üretim, Türkiye geneli kargo."],
                          ACIKLAMA_SINIR[1])
     h = head_yap(baslik, aciklama, url, semalar, og_baslik=e["h1"], og_gorsel=us[0]["gorsel"])
     hizmet = DIGER_AD.get(e["hizmet"].strip("/"), "Ankara'da 3D baskı hizmeti")
@@ -992,10 +940,10 @@ def etiket_sayfasi(e: dict) -> str:
         '<a href="/urun/">Ürünler</a> <span>/</span> <span>' + e["ad"] + '</span></nav>\n'
         '      <h1>' + e["h1"] + '</h1>\n'
         '      <p class="lead">' + e["giris"] + '</p>\n'
-        '      <p class="lead">' + str(len(us)) + ' çalışma · yaklaşık ' + fiyat
-        + '. Fiyatlar yaklaşıktır; kesin tutar ölçü ve detaya göre netleşir.</p>\n'
+        '      <p class="lead">' + str(len(us)) + ' çalışma.</p>\n'
+        '      <p class="price-badge price-badge--teklif">' + TEKLIF + '</p>\n'
         '      <div class="hero-ctas"><a class="btn btn-primary" href="' + TEL + '" target="_blank" '
-        'rel="noopener">WhatsApp\'tan yaz</a></div>\n'
+        'rel="noopener">WhatsApp\'tan fiyat teklifi al</a></div>\n'
         '    </div>\n  </section>\n\n'
         '  <section>\n    <div class="container">\n'
         + etiket_dugmeleri(e["slug"]) + '\n'
@@ -1007,7 +955,7 @@ def etiket_sayfasi(e: dict) -> str:
         'İstediğiniz modelin görselini gönderin; dosyası varsa basıyoruz, yoksa modelliyoruz.</p>\n'
         '      <ul class="sayfa-liste reveal">\n'
         f'        <li><a href="{e["hizmet"]}">{hizmet}</a></li>\n'
-        '        <li><a href="/urun/">Tüm ürün kataloğu ve yaklaşık fiyatlar</a></li>\n'
+        '        <li><a href="/urun/">Tüm ürün kataloğu</a></li>\n'
         '      </ul>\n    </div>\n  </section>\n')
     return h + bas + govde + son
 
@@ -1020,9 +968,9 @@ ANASAYFA_SSS = [
     ("Nasıl sipariş verebilirim?",
      "WhatsApp'tan görseli ya da fikrinizi gönderin. Modelleme bitince videosunu atıyoruz; onaylarsanız "
      "kapora alıp baskıya geçiyoruz. Ürün bitince yine video atıyor, kalan tutardan sonra gönderiyoruz."),
-    ("Sitedeki fiyatlar kesin mi?",
-     "Hayır, yaklaşıktır ve aralık olarak yazılı. Boy, detay ve boya işçiliği tutarın aralığın neresinde "
-     "olacağını belirliyor. Kesin fiyatı görseli WhatsApp'tan gönderdiğinizde netleştiriyoruz."),
+    ("Fiyatlar neden sitede yazmıyor?",
+     "Her ürünü kişiye özel ürettiğimiz için sabit bir fiyatımız yok; boy, detay ve boya işçiliği "
+     "fiyatı belirliyor. Görseli ya da fikrinizi WhatsApp'tan gönderin, size özel fiyat teklifi verelim."),
     ("Kendi STL dosyamı bastırabilir miyim?",
      "Evet. STL, 3MF ya da OBJ dosyanızı getirirseniz doğrudan basıyoruz; dosyanız yoksa modeli biz çıkarıyoruz."),
     ("Mimari ya da ölçekli maket yapıyor musunuz?",
@@ -1093,14 +1041,14 @@ def yorumlar_html() -> str:
 
 def anasayfa_guncelle() -> None:
     """index.html'in uretilen alanlari: one cikan urunler, etiket dugmeleri, SSS, Google yorumlari,
-    kategori kartlarindaki fiyat araliklari ve JSON-LD (LocalBusiness, FAQPage, ItemList)."""
+    ve JSON-LD (LocalBusiness, FAQPage, ItemList)."""
     yol = KOK / "index.html"
     metin = io.open(yol, encoding="utf-8").read()
     one = [u for u in URUNLER if u["one_cikan"]]
     katalog = (etiket_dugmeleri() + '\n      <div class="product-grid">\n'
                + "\n".join(urun_karti(u) for u in one) + '\n      </div>\n'
                f'      <p class="katalog-tumu"><a class="btn btn-secondary" href="/urun/">Tüm {len(URUNLER)} '
-               'ürünü ve fiyatlarını gör</a></p>')
+               'çalışmayı gör</a></p>')
     metin = isaret_doldur(metin, "KATALOG", katalog)
     sss = ('      <div class="faq reveal">\n'
            + "\n".join(f'        <details class="faq-item">\n          <summary>{q}{OK_OK}</summary>\n'
@@ -1108,14 +1056,6 @@ def anasayfa_guncelle() -> None:
            + '\n      </div>')
     metin = isaret_doldur(metin, "SSS", sss)
     metin = isaret_doldur(metin, "YORUMLAR", yorumlar_html())
-    def etiket_fiyat(m):
-        value = aralik(m.group(2))
-        if value == "Değişken fiyat":
-            return m.group(1) + value + m.group(3)
-        return m.group(1) + "Yaklaşık " + value + (" / adet" if m.group(2) == "anahtarlik" else "") + m.group(3)
-    metin = re.sub(r'(<div class="price-badge" data-etiket="([\w-]+)">)[^<]*(</div>)', etiket_fiyat, metin)
-
-    fiyatlar = [u["fiyat"] for u in URUNLER if not u["adet"]]
     for b in reversed(list(re.finditer(r'(<script[^>]+ld\+json[^>]*>)(.*?)(</script>)', metin, re.S))):
         veri = json.loads(b.group(2))
         tur = veri.get("@type")
@@ -1130,15 +1070,14 @@ def anasayfa_guncelle() -> None:
                                    "acceptedAnswer": {"@type": "Answer", "text": c}} for q, c in ANASAYFA_SSS]
         elif tur == "LocalBusiness":
             veri["@id"] = ALAN + "/#isletme"
-            veri["priceRange"] = (f"Yaklaşık {tl(min(f[0] for f in fiyatlar))} – "
-                                  f"{tl(max(f[1] for f in fiyatlar))} TL")
+            veri.pop("priceRange", None)
             hizmet = {
                 "Araba ve Motosiklet Maketi": (
                     "Fotoğraftan modellenen, plakası ve platformuyla elle boyanmış 20 cm araba veya "
-                    f"motosiklet maketi. Yaklaşık {aralik('araba-maketi')}.", "/3d-baski-maket/"),
+                    "motosiklet maketi. Kişiye özel fiyat teklifi.", "/3d-baski-maket/"),
                 "Kişiye Özel 3D Figür": (
                     "Kişi, aile, evcil hayvan veya karakter fotoğrafından modellenip elle boyanan figür. "
-                    f"Yaklaşık {aralik('kisiye-ozel-figur')}.", "/kisiye-ozel-3d-figur/"),
+                    "Kişiye özel fiyat teklifi.", "/kisiye-ozel-3d-figur/"),
                 "Eğitim ve Atölye": (
                     "3D yazıcı kullanımı, baskı ayarları, boyama teknikleri ve 3D baskıyla iş kurma "
                     "eğitimi; online ya da Ankara'da yüz yüze. Çocuklar için boyama atölyesi.",
@@ -1290,11 +1229,11 @@ for e in ETIKETLER:
     io.open(hedef / "index.html", "w", encoding="utf-8").write(etiket_sayfasi(e))
 print(f"  {len(ETIKETLER)} etiket sayfasi uretildi")
 anasayfa_guncelle()
-print("  ana sayfa: one cikanlar, etiketler, SSS, fiyat araliklari, JSON-LD guncellendi")
+print("  ana sayfa: one cikanlar, etiketler, SSS, yorumlar, JSON-LD guncellendi")
 print(f"  nginx.conf: {nginx_yonlendirmeleri()} eski magaza adresi urun sayfasina yonlendirildi")
 
 # blog ve atolye (scripts/blog.py)
-BAGLAM = {"ALAN": ALAN, "TEL": TEL, "URUN": URUN, "aralik": aralik, "SURE": SURE, "SUREC": SUREC,
+BAGLAM = {"ALAN": ALAN, "TEL": TEL, "URUN": URUN, "SURE": SURE, "SUREC": SUREC,
           "head_yap": head_yap, "bas": bas, "son": son}
 blog.hazirla(BAGLAM)
 for y in blog.YAZILAR:
@@ -1372,14 +1311,15 @@ def llms_uret() -> str:
     ]
     for sl, x in s.items():
         satir.append(f"- [{x['h1']}]({ALAN}/{sl}/): {x['desc']}")
-    satir += ["", "## Yaklaşık fiyatlar",
-              "Sitedeki tüm fiyatlar yaklaşıktır; ölçü, detay ve boyaya göre değişir. Kesin fiyat "
-              "WhatsApp'tan görsel gönderilerek netleşir.",
-              *[f"- {e['ad']}: yaklaşık {aralik(e['slug'])}"
-                + (" (adet başına)" if e["slug"] == "anahtarlik" else "") + f" — {ALAN}/etiket/{e['slug']}/"
-                for e in ETIKETLER],
-              "- STL dosyasından baskı: gram başına yaklaşık 2,5 – 5 TL, boyama ayrıca",
-              "- 3D yazıcı eğitimi: saatlik yaklaşık 1.250 – 3.000 TL",
+    satir += ["", "## Fiyat",
+              "Ürün fiyatı sitede yazmaz: " + TEKLIF + " Fiyatı boy, detay ve boya işçiliği "
+              "belirler; teklif WhatsApp'tan görsel ya da fikir gönderilerek alınır.",
+              "- STL dosyasından baskı: gram başına fiyat değişken (malzeme, kalite, zorluk); "
+              "dosya görülerek teklif verilir, boyama ayrıca",
+              "- 3D yazıcı eğitimi: saatlik ücret değişken (konu, süre, kişi sayısı); teklif verilir",
+              "",
+              "## Kategoriler",
+              *[f"- [{e['ad']}]({ALAN}/etiket/{e['slug']}/)" for e in ETIKETLER],
               "",
               "## Sipariş süreci",
               *[f"- {x}" for x in SUREC],
@@ -1387,8 +1327,7 @@ def llms_uret() -> str:
               "",
               f"## Ürün kataloğu ({len(URUNLER)} çalışma)",
               f"- Liste: {ALAN}/urun/"]
-    satir += [f"- [{u['ad']}]({ALAN}/urun/{u['slug']}/): {u['aciklama']} {u['fiyat_metni']}."
-              for u in URUNLER]
+    satir += [f"- [{u['ad']}]({ALAN}/urun/{u['slug']}/): {u['aciklama']}" for u in URUNLER]
     satir += ["", "## Atölye ve blog",
               f"- [Atölyemiz: yazıcılarımız ve üretimden videolar]({ALAN}/atolyemiz/)",
               f"- [Blog: 3D baskı rehberleri]({ALAN}/blog/)"]

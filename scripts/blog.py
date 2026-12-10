@@ -5,11 +5,10 @@ Atolyenin fotograf ve videolari content/atolye.json'da; dosyalar
 assets/img/atolye/ ve assets/video/ altinda (@3dartolyemiz'in kendi reels
 videolarindan kesildi, kliplerde ses yok).
 
-Yazi govdesinde fiyat ve sure ELLE yazilmaz; belirtecle cagrilir ki urun
-verisi degisince blog eskimesin:
-    {{aralik:<etiket>}}   etiketin yaklasik fiyat araligi (content/urunler.json'dan)
+Urun fiyati yazilmaz (kisiye ozel teklif, sayfa-uret.py TEKLIF). Sure ELLE
+yazilmaz; belirtecle cagrilir ki veri degisince blog eskimesin:
     {{sure}}              teslim suresi cumlesi (sayfa-uret.py SURE)
-    {{urun:<slug>}}       urun sayfasina baglanti + yaklasik fiyat
+    {{urun:<slug>}}       urun sayfasina baglanti
     {{urungorsel:<slug>}} urun gorseli, altyazisi urun sayfasina bagli
     {{foto:<dosya>}}      atolye fotografi (content/atolye.json)
     {{video:<dosya>}}     atolye klibi (content/atolye.json)
@@ -125,13 +124,10 @@ def video_sema(dosya: str, alan: str) -> dict:
 def belirtec_coz(metin: str, k: dict) -> str:
     def coz(m):
         tur, _, arg = m.group(1).partition(":")
-        if tur == "aralik":
-            return k["aralik"](arg)
         if tur == "sure":
             return k["SURE"]
         if tur == "urun":
-            u = k["URUN"][arg]
-            return f'<a href="/urun/{arg}/">{u["ad"]}</a>: {u["fiyat_metni"].replace("Yaklaşık", "yaklaşık", 1)}'
+            return f'<a href="/urun/{arg}/">{k["URUN"][arg]["ad"]}</a>'
         if tur == "urungorsel":
             u = k["URUN"][arg]
             return (f'<figure class="yazi-gorsel"><img src="{u["kart_gorsel"]}" alt="{u["alt"]}" '
@@ -233,7 +229,7 @@ def yazi_sayfasi(y: dict, k: dict) -> str:
         <img class="yazi-kapak" src="{y["gorsel"]}" alt="{y["h1"]}" width="{gw}" height="{gh}" loading="eager" decoding="async">
 {y["govde"]}
         <aside class="yazi-cta">
-          <p><strong>Aklınızdaki işi konuşalım.</strong> Fotoğrafı, dosyayı ya da fikri WhatsApp'tan gönderin; yaklaşık fiyatı ve süreyi hemen söyleyelim.</p>
+          <p><strong>Aklınızdaki işi konuşalım.</strong> Fotoğrafı, dosyayı ya da fikri WhatsApp'tan gönderin; size özel fiyat teklifini ve süreyi hemen söyleyelim.</p>
           <a class="btn btn-primary" href="{k["TEL"]}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
         </aside>
       </div>
@@ -299,7 +295,7 @@ def blog_dizini(k: dict) -> str:
     <div class="container">
       <div class="section-head reveal"><h2>Üretimi kendi gözünüzle görün</h2></div>
       <p class="sayfa-metin reveal">Yazıcılarımızı, baskı tablalarını ve üretimden kısa videoları
-        <a href="/atolyemiz/">atölyemiz sayfasında</a> topladık. Ürünler ve yaklaşık fiyatları için
+        <a href="/atolyemiz/">atölyemiz sayfasında</a> topladık. Ürettiğimiz işler için
         <a href="/urun/">ürün kataloğu</a>.</p>
     </div>
   </section>

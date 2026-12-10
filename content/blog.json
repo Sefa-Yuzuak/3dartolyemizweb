@@ -11,13 +11,13 @@
    ["FDM mi daha iyi, reçine mi?", "İkisi farklı işler için. Büyük, dayanıklı ve ekonomik parçalarda FDM; çok küçük ve ince detaylı figürlerde reçine daha iyi sonuç verir."]
   ]},
  {"slug": "3d-baski-fiyatlari",
-  "baslik": "3D Baskı Fiyatları Neye Göre Belirlenir? Yaklaşık Fiyatlar",
+  "baslik": "3D Baskı Fiyatları Neye Göre Belirlenir? 6 Etken",
   "h1": "3D baskı fiyatları neye göre belirlenir?",
-  "aciklama": "Modelleme, malzeme, makine süresi, boyama ve adet: 3D baskı fiyatını belirleyen şeyler ve figür, maket, anahtarlık için yaklaşık fiyat aralıkları.",
+  "aciklama": "Modelleme, malzeme, makine süresi, boyama ve adet: 3D baskı fiyatını belirleyen altı etken ve kişiye özel işte fiyat teklifinin nasıl çıktığı.",
   "gorsel": "/assets/img/atolye/toplu-civciv-baskisi.webp",
   "tarih": "2026-10-08",
   "sss": [
-   ["3D baskı fiyatı gram başına ne kadar?", "Hazır dosyadan baskıda gram başına yaklaşık 2,5 – 5 TL. Boyama ve reçine baskı ayrıca fiyatlanır."],
+   ["3D baskı fiyatı gram başına ne kadar?", "Gram başına fiyat değişken: malzemeye, kaliteye ve parçanın zorluğuna göre belirlenir. Boyama ve reçine baskı ayrıca fiyatlanır. Dosyanızı gönderip fiyat teklifi alınız."],
    ["Kişiye özel figür neden pahalı?", "Fiyatın önemli kısmı fotoğraftan yapılan modelleme ve elle boyama emeği. Hazır dosyadan basılan boyasız bir figür çok daha ucuza gelir."],
    ["Toplu siparişte fiyat düşer mi?", "Evet. Modelleme ve hazırlık maliyeti adetlere bölündüğü için yüksek adetlerde birim fiyat belirgin şekilde düşer."]
   ]},
@@ -90,7 +90,7 @@
  {"slug": "araba-maketi-yaptirma-rehberi",
   "baslik": "Araba Maketi Yaptırma Rehberi: Fotoğraf, Plaka, Fiyat",
   "h1": "Kendi arabanızın maketini yaptırmak",
-  "aciklama": "Kendi arabanızın ya da motosikletinizin maketi için hangi fotoğraflar gerekir, plaka ve platform, üretim süreci, yaklaşık fiyat ve maketin bakımı.",
+  "aciklama": "Kendi arabanızın ya da motosikletinizin maketi için hangi fotoğraflar gerekir, plaka ve platform, üretim süreci, fiyatı belirleyenler ve maketin bakımı.",
   "gorsel": "/assets/img/urun/renault-megane-araba-maketi.webp",
   "tarih": "2026-10-08",
   "sss": [

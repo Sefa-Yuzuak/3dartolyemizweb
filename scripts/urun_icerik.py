@@ -23,8 +23,8 @@ metinden gelir:
 * `/3d-modelleme/`: "Ölçüden — belirli bir yere oturması gereken parçalarda
   ölçüyü alıp modeli ona göre kuruyoruz."
 * Ürünün kendi kaydı (content/urunler.json): adı, türü, açıklaması, ayırt edici
-  cümlesi ve fiyat aralığı. Fiyatlar ve süreç 08.10.2026'da @3dartolyemiz
-  Instagram mesajlarından ölçüldü (sahibin müşteriye verdiği fiyatlar).
+  cümlesi. Süreç 08.10.2026'da @3dartolyemiz Instagram mesajlarından ölçüldü.
+  Fiyat yazılmaz (10.12.2026, sahibin kararı): kişiye özel teklif istenir.
 
 Ölçü, ağırlık, katman kalınlığı, malzeme garantisi gibi BİLİNMEYEN hiçbir şey
 yazılmadı. Malzeme, spesifikasyon olarak değil atölyenin kendi ifadesiyle
@@ -123,9 +123,9 @@ SSS_BOYA = (
     "boyanmamış hâliyle de hazırlayabiliyoruz.")
 SSS_FIYAT = (
     "Fiyat neye göre değişiyor?",
-    "Boyuta, detay yoğunluğuna ve boya işçiliğine göre değişiyor; sayfadaki fiyat "
-    "yaklaşıktır. Farklı bir ölçü ya da detay isterseniz fiyatı birlikte "
-    "netleştiriyoruz.")
+    "Boyuta, detay yoğunluğuna ve boya işçiliğine göre değişiyor. Her ürün kişiye "
+    "özel üretildiği için sabit fiyatımız yok; görseli WhatsApp'tan gönderin, size "
+    "özel fiyat teklifi verelim.")
 SSS_SURE = (
     "Ne kadar sürede hazır olur?",
     "Genellikle 3-7 gün içinde hazırlanıp kargoya veriliyor. Elle boyanan "
@@ -187,9 +187,9 @@ def urun_icerik(u: dict) -> str:
         <p>{u["ad"]}, atölyede {giris}. {ayirt}</p>
         <p><strong>Malzeme.</strong> {malzeme}</p>
         <p><strong>Model.</strong> {model}</p>
-        <p><strong>Fiyat.</strong> Bu çalışma için fiyat {u["fiyat_kucuk"]} arasında.
-           Boy, detay yoğunluğu ve boya işçiliği aralığın neresinde olacağını
-           belirliyor; görseli WhatsApp'tan gönderdiğinizde kesin tutarı netleştiriyoruz.</p>
+        <p><strong>Fiyat.</strong> Kişiye özel ürün olduğu için lütfen fiyat teklifi
+           alınız. Fiyatı boy, detay yoğunluğu ve boya işçiliği belirliyor; görseli
+           WhatsApp'tan gönderdiğinizde size özel teklifi veriyoruz.</p>
       </div>
     </div>
   </section>
