@@ -1,0 +1,47 @@
+YENİ FOTOĞRAF EKLEME
+====================
+
+Bu klasöre her çalışma için BİR KLASÖR açın, fotoğrafları içine atın.
+
+1) VAR OLAN BİR ÜRÜNE fotoğraf eklemek
+   Klasörün adı sitedeki ürünün adı olsun. Örnek:
+       Eklemli Ejderha\
+           1.jpg
+           2.jpg
+   Fotoğraflar o ürünün sayfasında "Bu çalışmaya yakından bakın" bölümüne eklenir.
+
+2) YENİ ÜRÜN eklemek
+   Klasörün adı ürünün adı olur. İçine fotoğrafları ve bir bilgi.txt koyun:
+       Porsche 911 GT3 Maketi\
+           1.jpg        <- ana fotoğraf (ada göre ilk dosya)
+           2.jpg        <- yakın çekimler
+           bilgi.txt
+
+   bilgi.txt örneği:
+       tur: maket
+       etiketler: araba-maketi, hediye
+       aciklama: Müşterimizin aracından modellenen, plakalı ve elle boyanmış Porsche 911 maketi.
+       ayirt: Kanat ve jant detayları ayrı basılıp boyandı.
+       # isteğe bağlı:
+       # 2.jpg: Arka kanat detayının yakın çekimi
+       # one_cikan: evet
+
+   tur şunlardan biri:
+       karakter, evcil, aile, set, maket, anahtarlik, dekor, pasta, boyama, isimli
+
+   etiketler (virgülle, birden fazla olabilir):
+       kisiye-ozel-figur, araba-maketi, motosiklet-maketi, anahtarlik,
+       toplu-siparis, evcil-hayvan-figuru, kendin-boya-seti, pasta-susu,
+       karakter-figuru, pokemon-figuru, eklemli-figur, oyuncu-hediyesi,
+       ev-dekor, gece-lambasi, taki-kutusu, hediye
+
+NOTLAR
+- JPG, PNG ve WEBP olur. iPhone'da HEIC ise WhatsApp'tan kendinize atıp JPG olarak kaydedin.
+- Fotoğraftaki konum (GPS) bilgisi otomatik silinir.
+- Gerçek kişi ya da çocuk yüzü görünen fotoğrafı izinsiz koymayın.
+- Fiyat yazmayın: sitede fiyat yok, "fiyat teklifi alınız" notu çıkar.
+- İşlenen klasörler silinmez, _islendi klasörüne taşınır.
+
+Çalıştırmak için (ya da Claude'a "fotoğrafları ekle" demeniz yeterli):
+    python scripts/foto-ekle.py
+    python scripts/sayfa-uret.py

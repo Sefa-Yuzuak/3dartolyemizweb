@@ -12,3 +12,7 @@ assets/img/_raw/
 __pycache__/
 .venv/
 .local-research/
+
+# Yeni fotograf kutusu: yalniz talimat dosyasi depoda
+yeni-fotograflar/*
+!yeni-fotograflar/NASIL.txt
