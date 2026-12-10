@@ -10,11 +10,11 @@ Ankara Yenimahalle'de kendi atölyesinde 3D baskı yapan küçük işletme: foto
 ## Hizmetler
 - [Ankara'da 3D baskı hizmeti](https://artolyemiz.com/ankara-3d-baski/): Ankara'da 3D baskı hizmeti. SLA reçine, PLA, PETG ve TPU baskı, 3D modelleme. Ankara içi elden teslim, Türkiye geneli kargo.
 - [Kişiye özel 3D figür yaptırma](https://artolyemiz.com/kisiye-ozel-3d-figur/): Fotoğraftan kişiye özel 3D figür: kişi, aile, evcil hayvan ve karakter. Elle boyama, kişiye özel fiyat teklifi. Ankara'da üretim, Türkiye geneli kargo.
-- [3D baskı maket: araba, motosiklet ve diorama](https://artolyemiz.com/3d-baski-maket/): Fotoğraftan araba ve motosiklet maketi, plakası ve platformuyla; diorama ve araç standı. Elle boyama, kişiye özel fiyat teklifi. Türkiye geneli kargo.
+- [Araba ve motosiklet maketi yaptırma](https://artolyemiz.com/3d-baski-maket/): Fotoğraftan araba ve motosiklet maketi yaptırma: plakası ve platformuyla, elle boyanmış. Diorama ve araç standı da yapıyoruz. Ankara'dan Türkiye geneli kargo.
 - [3D modelleme hizmeti](https://artolyemiz.com/3d-modelleme/): Elinizde model yoksa sıfırdan tasarlıyoruz. Fikir, fotoğraf ya da ölçüden baskıya hazır 3D model. Ankara'da 3D modelleme hizmeti.
 - [Doğum günü boyama atölyesi](https://artolyemiz.com/dogum-gunu-boyama-atolyesi/): Çocuk doğum günlerine gelen 3D figür boyama atölyesi. Tüm boya ve figürler dahil, 8-10 kişilik gruplara uygun, ortalama 45 dakika. Ankara.
 - [STL dosyası bastırma](https://artolyemiz.com/stl-dosyasi-bastirma/): Elinizdeki STL, 3MF ya da OBJ dosyasını Ankara'da basıyoruz; dosyanız yoksa modeli biz çıkarıyoruz. Dosyayı görüp fiyat teklifi veriyoruz. Türkiye geneli kargo.
-- [3D yazıcı eğitimi](https://artolyemiz.com/3d-yazici-egitimi/): 3D yazıcı kullanımı, baskı ayarları, boyama teknikleri ve 3D baskıyla iş kurma eğitimi. Online ya da Ankara'da yüz yüze; konuya göre fiyat teklifi veriyoruz.
+- [3D yazıcı kursu ve eğitimi](https://artolyemiz.com/3d-yazici-egitimi/): 3D yazıcı kullanımı, baskı ayarları, boyama teknikleri ve 3D baskıyla iş kurma eğitimi. Online ya da Ankara'da yüz yüze; konuya göre fiyat teklifi veriyoruz.
 - [Ankara'da 3D yazıcı tamiri](https://artolyemiz.com/3d-yazici-tamiri-ankara/): Ankara içinde 3D yazıcı tamiri ve bakımı. Yazıcınızın modelini ve sorunu WhatsApp'tan yazın, ne yapılabileceğini ve ücretini konuşalım.
 
 ## Fiyat
@@ -32,9 +32,13 @@ Ankara Yenimahalle'de kendi atölyesinde 3D baskı yapan küçük işletme: foto
 - [Kendin boya seti](https://artolyemiz.com/etiket/kendin-boya-seti/)
 - [Pasta süsü](https://artolyemiz.com/etiket/pasta-susu/)
 - [Karakter figürü](https://artolyemiz.com/etiket/karakter-figuru/)
+- [Pokémon figürü](https://artolyemiz.com/etiket/pokemon-figuru/)
+- [Eklemli figür](https://artolyemiz.com/etiket/eklemli-figur/)
 - [Oyuncu hediyesi](https://artolyemiz.com/etiket/oyuncu-hediyesi/)
 - [Ev ve masa ürünleri](https://artolyemiz.com/etiket/ev-dekor/)
-- [Hediyelik](https://artolyemiz.com/etiket/hediye/)
+- [Gece lambası](https://artolyemiz.com/etiket/gece-lambasi/)
+- [Takı kutusu](https://artolyemiz.com/etiket/taki-kutusu/)
+- [Hediyelik eşya](https://artolyemiz.com/etiket/hediye/)
 
 ## Sipariş süreci
 - WhatsApp'tan yazın: ne istediğinizi, fotoğrafı ya da elinizdeki 3D dosyayı gönderin.
@@ -238,6 +242,7 @@ Ankara Yenimahalle'de kendi atölyesinde 3D baskı yapan küçük işletme: foto
 - STL baskı fiyatı nasıl hesaplanıyor? Gram başına fiyat değişken; malzemeye, kaliteye ve parçanın zorluğuna göre belirleniyor. Boyama ve reçine baskı ayrıca fiyatlanıyor. Dosyayı gördüğümüzde fiyat teklifi veriyoruz.
 - Dosyam yok, ne yapmalıyım? Fotoğrafı ya da fikri gönderin, modeli biz çıkaralım. Modelin videosunu onayınıza sunuyoruz.
 - Teslimat ne kadar sürer? Genellikle 3-7 gün içinde hazırlanıp kargoya veriliyor. Elle boyanan işlerde süre üst sınıra yaklaşıyor; yoğun dönemlerde 10-14 güne çıkabiliyor. Kargo 2-3 gün sürüyor.
+- 3D yazıcı kursu fiyatları ne kadar? Ücret değişken: konuya, süreye, kişi sayısına ve online ya da yüz yüze olmasına göre belirleniyor. Ne öğrenmek istediğinizi yazın, fiyat teklifi verelim.
 - Eğitim kaç saat sürüyor? Hobi amaçlı kullanım için genelde 1 saat, ticari kullanım için 2 saat yetiyor.
 - Online eğitim nasıl oluyor? Görüntülü görüşmeyle; gerekirse bilgisayarınıza bağlanıp ayarları sizin ekranınızda birlikte yapıyoruz.
 - YouTube'dan izleyerek öğrenemez miyim? Temel kullanımı öğrenebilirsiniz; ama ayar, boyama ve satış tarafı uygulamayla oturuyor. Eğitimde kendi atölyemizde kullandığımız yöntemleri anlatıyoruz.

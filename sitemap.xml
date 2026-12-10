@@ -166,12 +166,32 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://artolyemiz.com/etiket/pokemon-figuru/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://artolyemiz.com/etiket/eklemli-figur/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://artolyemiz.com/etiket/oyuncu-hediyesi/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://artolyemiz.com/etiket/ev-dekor/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://artolyemiz.com/etiket/gece-lambasi/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://artolyemiz.com/etiket/taki-kutusu/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

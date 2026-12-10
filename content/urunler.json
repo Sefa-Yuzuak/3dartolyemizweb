@@ -208,7 +208,8 @@
   "tur": "pasta",
   "etiketler": [
    "pasta-susu",
-   "karakter-figuru"
+   "karakter-figuru",
+   "pokemon-figuru"
   ],
   "aciklama": "Doğum günü pastasının üstüne kanatlarını açmış, elle boyanmış Charizard figürü.",
   "ayirt": "Modelleme aşamasından pastanın üstüne kadar olan süreci videoda paylaştık.",
@@ -659,7 +660,8 @@
   "tur": "karakter",
   "etiketler": [
    "karakter-figuru",
-   "oyuncu-hediyesi"
+   "oyuncu-hediyesi",
+   "pokemon-figuru"
   ],
   "aciklama": "Pokémon Turtok (Blastoise), sırtındaki toplarıyla elle boyanmış figür.",
   "ayirt": "Diğer Pokémon karakterlerini de yapıyoruz; istediğiniz Pokémon'u yazmanız yeterli.",
@@ -794,7 +796,8 @@
   "tur": "karakter",
   "etiketler": [
    "karakter-figuru",
-   "hediye"
+   "hediye",
+   "eklemli-figur"
   ],
   "aciklama": "Pul pul dokulu, eklemli gövdesi kıvrılan kertenkele figürü.",
   "ayirt": "Tek parça basılan eklemli bir model: montaj yok, baskıdan hareketli çıkıyor.",
@@ -810,7 +813,8 @@
   "tur": "karakter",
   "etiketler": [
    "karakter-figuru",
-   "hediye"
+   "hediye",
+   "eklemli-figur"
   ],
   "aciklama": "Esnek, eklemli gövdeli sevimli aksolotl figürleri; farklı renklerde.",
   "ayirt": "Eklemleri sayesinde kıvrılıp oynatılabiliyor; renk seçeneğini siparişte konuşuyoruz.",
@@ -1038,7 +1042,8 @@
   "kategori": "Anahtarlık",
   "tur": "anahtarlik",
   "etiketler": [
-   "anahtarlik"
+   "anahtarlik",
+   "eklemli-figur"
   ],
   "aciklama": "Kolları oynayan minik ahtapot anahtarlığı.",
   "ayirt": "Eklemli tek parça bir model; kollar baskıdan hareketli çıkıyor.",
@@ -1322,7 +1327,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "oyuncu-hediyesi"
+   "oyuncu-hediyesi",
+   "pokemon-figuru"
   ],
   "aciklama": "Kabuğu bardak altlığı olan, Pokémon Squirtle biçimli altlık seti.",
   "ayirt": "Altlıklar Squirtle'ın kabuğunun içinde duruyor; kabuğa basınca açılıyor.",
@@ -1499,7 +1505,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "oyuncu-hediyesi"
+   "oyuncu-hediyesi",
+   "pokemon-figuru"
   ],
   "aciklama": "Pokéball biçimli kase: tığ, şiş ve örgü malzemelerini düzenli tutuyor.",
   "ayirt": "Örgü yapanlar için ürettik; şeker kasesi ya da masa düzenleyici olarak da kullanılıyor.",
@@ -1515,7 +1522,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "gece-lambasi"
   ],
   "aciklama": "Hilal ve hat yazılı, içi ışıklı Ramazan dekoru.",
   "ayirt": "İçindeki ışık hat yazısını ve hilali aydınlatıyor; Ramazan ve bayram dekoru olarak.",
@@ -1546,7 +1554,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "gece-lambasi"
   ],
   "aciklama": "Stitch figürlü, yumuşak ışık veren gece lambası.",
   "ayirt": "İçine yerleştirilen ışık figürün içinden yayılıyor; çocuk odası ve çalışma masası için gece lambası olarak kullanılıyor.",
@@ -1562,7 +1571,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "gece-lambasi"
   ],
   "aciklama": "Abajurun altında oturan ayıcıklı, sıcak ışıklı gece lambası.",
   "ayirt": "Hem dekor hem gece lambası; abajur ve ayıcık rengi isteğe göre değişebiliyor.",
@@ -1578,7 +1588,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "gece-lambasi"
   ],
   "aciklama": "Ay yüzeyi dokulu küre lamba, ahşap görünümlü standıyla.",
   "ayirt": "Gerçek ay yüzeyinden ilham alan krater dokusu ışık yanınca belirginleşiyor; yazıcıdan çıkışının videosu atölye sayfamızda.",
@@ -1594,7 +1605,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "gece-lambasi"
   ],
   "aciklama": "Harry Potter'daki Platform 9¾ tabelası biçiminde, sıcak sarı ışıklı masa lambası.",
   "ayirt": "İçindeki sıcak sarı ışık tabelayı arkadan aydınlatıyor; kitaplık ve çalışma masası için.",
@@ -1626,7 +1638,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "taki-kutusu"
   ],
   "aciklama": "Çekmeceli, kedi biçiminde takı kutusu; ten, pembe, mor ve siyah renkleri var.",
   "ayirt": "Elle boyanmıyor: çok renkli baskıyla makineden doğrudan renkli çıkıyor. Çekmeceleri yüzük ve küpe için.",
@@ -1642,7 +1655,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "taki-kutusu"
   ],
   "aciklama": "Bir yanı güneş, bir yanı ay desenli, raflı takı kutusu.",
   "ayirt": "Güneş ve ay yarımları ayrı renklerde basılıyor; rafları farklı boydaki takılar için.",
@@ -1658,7 +1672,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "taki-kutusu"
   ],
   "aciklama": "9 raflı, unicorn başlı takı standı.",
   "ayirt": "Dokuz rafıyla bilezik, yüzük ve tokaları ayrı ayrı tutuyor; çok renkli baskıyla boyasız renkli çıkıyor.",
@@ -1674,7 +1689,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "taki-kutusu"
   ],
   "aciklama": "Beyaz baykuş biçiminde, gizli çekmeceli takı kutusu.",
   "ayirt": "Dışarıdan bir baykuş biblosu gibi duruyor; önündeki çekmecelere küçük takılar giriyor.",
@@ -1690,7 +1706,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "taki-kutusu"
   ],
   "aciklama": "Farklı boyda çekmeceleri olan, yelkenli gemi biçiminde takı kutusu.",
   "ayirt": "Yelken kısmı da çekmeceli; küçük ve büyük takılar ayrı bölmelere giriyor.",
@@ -1706,7 +1723,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "taki-kutusu"
   ],
   "aciklama": "5 çekmeceli, ahşap tonlarında baykuş biçiminde takılık.",
   "ayirt": "Beş rafı üst üste dizili; ahşap görünümlü renkleriyle masa ve komodin üzerinde duruyor.",
@@ -1722,7 +1740,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "taki-kutusu"
   ],
   "aciklama": "Beyaz ağaç formunda, kolye ve bilezik asılan takı standı.",
   "ayirt": "Dallarına kolye ve bilezik asılıyor, tabanındaki kaba yüzükler giriyor.",
@@ -1738,7 +1757,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "taki-kutusu"
   ],
   "aciklama": "Çiçekli kaktüs görünümünde, katları açılan takı kutusu.",
   "ayirt": "İlk bakışta saksıda çiçekli bir kaktüs gibi duruyor; içi takı bölmeli.",
@@ -1900,7 +1920,8 @@
   "tur": "dekor",
   "etiketler": [
    "ev-dekor",
-   "hediye"
+   "hediye",
+   "pokemon-figuru"
   ],
   "aciklama": "Sırtındaki soğanın yerine bitki dikilen Bulbasaur saksı.",
   "ayirt": "Pokémon sevenler için; sırtındaki bölmeye küçük bir bitki ya da sukulent dikiliyor.",
@@ -2013,7 +2034,8 @@
   "tur": "karakter",
   "etiketler": [
    "karakter-figuru",
-   "hediye"
+   "hediye",
+   "pokemon-figuru"
   ],
   "aciklama": "Sırtında çiçeğiyle Pokémon Venusaur figürü.",
   "ayirt": "Sırtındaki büyük çiçek ve yaprakların her biri ayrı detay; koleksiyon rafı için.",
@@ -2029,7 +2051,8 @@
   "tur": "karakter",
   "etiketler": [
    "karakter-figuru",
-   "hediye"
+   "hediye",
+   "pokemon-figuru"
   ],
   "aciklama": "Kuyruğu alevli Pokémon Charmander figürü.",
   "ayirt": "Turuncu gövde ve krem karın ayrı renklerde; kuyruk ucundaki alev detayıyla.",
@@ -2045,7 +2068,8 @@
   "tur": "karakter",
   "etiketler": [
    "karakter-figuru",
-   "hediye"
+   "hediye",
+   "pokemon-figuru"
   ],
   "aciklama": "Pokémon Flareon'un büyük başlı, sevimli chibi hâli.",
   "ayirt": "Chibi oranlarında: büyük baş, kısa gövde; Eevee ailesinin diğer üyeleri de yapılabiliyor.",
@@ -2242,7 +2266,8 @@
   "etiketler": [
    "karakter-figuru",
    "hediye",
-   "toplu-siparis"
+   "toplu-siparis",
+   "eklemli-figur"
   ],
   "aciklama": "Her eklemi hareket eden, pullu ejderha figürü.",
   "ayirt": "Eklemleri baskıdan hareketli çıkıyor; ipek parlaklığında, renk geçişli filamentlerle de basılıyor.",
@@ -2258,7 +2283,8 @@
   "tur": "karakter",
   "etiketler": [
    "karakter-figuru",
-   "hediye"
+   "hediye",
+   "eklemli-figur"
   ],
   "aciklama": "Kolları ve bacakları oynayan, poz verilebilen Spider-Man.",
   "ayirt": "Eklemleri sayesinde istenen poza getiriliyor; Deadpool gibi başka kahramanlarla da yapılıyor.",
@@ -2355,7 +2381,8 @@
   "tur": "anahtarlik",
   "etiketler": [
    "anahtarlik",
-   "toplu-siparis"
+   "toplu-siparis",
+   "eklemli-figur"
   ],
   "aciklama": "Kolları ve bacakları oynayan, rengârenk eklemli anahtarlıklar.",
   "ayirt": "Beyaz, sarı, turuncu, yeşil gibi renklerde; eklemleri baskıdan hareketli çıkıyor.",

@@ -218,10 +218,10 @@ SAYFALAR = [
     },
     {
         "slug": "3d-baski-maket",
-        "title": "3D Baskı Maket | Araba, Motosiklet ve Diorama | Ankara",
-        "desc": "Fotoğraftan araba ve motosiklet maketi, plakası ve platformuyla; diorama ve araç "
-                "standı. Elle boyama, kişiye özel fiyat teklifi. Türkiye geneli kargo.",
-        "h1": "3D baskı maket: araba, motosiklet ve diorama",
+        "title": "Maket Yaptırma | Araba ve Motosiklet Maketi | Ankara",
+        "desc": "Fotoğraftan araba ve motosiklet maketi yaptırma: plakası ve platformuyla, elle "
+                "boyanmış. Diorama ve araç standı da yapıyoruz. Ankara'dan Türkiye geneli kargo.",
+        "h1": "Araba ve motosiklet maketi yaptırma",
         "lead": "Arabanızın ya da motosikletinizin fotoğrafından maketini modelliyor, basıyor ve "
                 "elle boyuyoruz. Sahne kurgulu dioramalar ve isimli masaüstü araç standları da yapıyoruz.",
         "sema": "Service",
@@ -416,10 +416,10 @@ SAYFALAR += [
     },
     {
         "slug": "3d-yazici-egitimi",
-        "title": "3D Yazıcı Eğitimi | Online ve Ankara'da Yüz Yüze | 3dartolyemiz",
+        "title": "3D Yazıcı Kursu Ankara | Online ve Yüz Yüze Eğitim",
         "desc": "3D yazıcı kullanımı, baskı ayarları, boyama teknikleri ve 3D baskıyla iş kurma "
                 "eğitimi. Online ya da Ankara'da yüz yüze; konuya göre fiyat teklifi veriyoruz.",
-        "h1": "3D yazıcı eğitimi",
+        "h1": "3D yazıcı kursu ve eğitimi",
         "lead": "Yazıcıyı aldınız ama verim alamıyor musunuz, ya da 3D baskıyla iş kurmak mı "
                 "istiyorsunuz? Kendi atölyemizde her gün yaptığımız işi birebir anlatıyoruz.",
         "sema": "Service",
@@ -448,6 +448,9 @@ SAYFALAR += [
                    "fiyat teklifi alınız."]},
         ],
         "sss": [
+            ("3D yazıcı kursu fiyatları ne kadar?",
+             "Ücret değişken: konuya, süreye, kişi sayısına ve online ya da yüz yüze olmasına "
+             "göre belirleniyor. Ne öğrenmek istediğinizi yazın, fiyat teklifi verelim."),
             ("Eğitim kaç saat sürüyor?",
              "Hobi amaçlı kullanım için genelde 1 saat, ticari kullanım için 2 saat yetiyor."),
             ("Online eğitim nasıl oluyor?",
@@ -923,10 +926,12 @@ def etiket_sayfasi(e: dict) -> str:
          "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{ALAN}/urun/{u['slug']}/"}
                              for i, u in enumerate(us, 1)]},
     ]
-    baslik = ilk_sigan([f"{e['ad']} | {len(us)} Model, Kişiye Özel | 3dartolyemiz",
-                        f"{e['ad']} | {len(us)} Model | Ankara 3D Baskı",
-                        f"{e['ad']} | {len(us)} Model | 3dartolyemiz",
-                        f"{e['ad']} Modelleri"], BASLIK_SINIR)
+    # "baslik": aranan ifade addan farkliysa (Search Console + Google onerileriyle secildi).
+    ad = e.get("baslik", e["ad"])
+    baslik = ilk_sigan([f"{ad} | {len(us)} Model, Kişiye Özel | 3dartolyemiz",
+                        f"{ad} | {len(us)} Model | Ankara 3D Baskı",
+                        f"{ad} | {len(us)} Model | 3dartolyemiz",
+                        f"{ad} Modelleri"], BASLIK_SINIR)
     ilk_cumle = e["giris"].split(". ")[0].rstrip(".") + "."
     aciklama = ilk_sigan([e["giris"], f"{ilk_cumle} {len(us)} model; kişiye özel fiyat teklifi.",
                           f"{e['ad']}: {len(us)} model. Ankara'da üretim, Türkiye geneli kargo."],
