@@ -2598,10 +2598,10 @@
    "toplu-siparis",
    "hediye"
   ],
-  "aciklama": "Koşu kulübünün ilk koşu rotası kırmızıyla işlenmiş, sokakları ve parkları kabartma 3D şehir haritası.",
-  "ayirt": "Bina blokları kabartma, parklar yeşil, rota kırmızı ve yükseltili; haritanın üstünde koşucu figürü, alt şeritte kulübün adı ve koşu tarihi var.",
+  "aciklama": "Koşu kulübünün Kavaklıdere'deki ilk 5K koşusunun rotası kırmızıyla işlenmiş, sokakları ve parkları kabartma 3D şehir haritası.",
+  "ayirt": "Bina blokları kabartma, parklar yeşil, rota kırmızı; alt şeritte kulübün logosu, adı, mesafe ve tarih. Bitmiş hâlinde haritanın üstünde koşucu figürü duruyor.",
   "gorsel": "/assets/img/urun/kosu-rotasi-3d-sehir-haritasi.webp",
-  "alt": "Koşu kulübü için kırmızı rotası ve koşucu figürüyle kabartma 3D şehir haritası",
+  "alt": "Yazıcıda basılırken Kavaklıdere 5K koşu rotası işlenmiş kabartma 3D şehir haritası",
   "one_cikan": true,
   "eski": []
  }

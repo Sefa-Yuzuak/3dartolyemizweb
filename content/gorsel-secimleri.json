@@ -171,6 +171,14 @@
       "alt": "Boyanmış beyaz Renault Megane araba maketi",
       "width": 900,
       "height": 1200
+    },
+    "kosu-rotasi-3d-sehir-haritasi-1": {
+      "src": "/assets/img/secimler/kosu-rotasi-3d-sehir-haritasi-1.webp",
+      "alt": "Bitmiş 3D harita: kırmızı rota, başlangıç işareti ve haritanın üstünde koşucu figürü",
+      "width": 337,
+      "height": 424,
+      "source": "2.png",
+      "source_sha256": "be9f2391d78a68dfb41dbedd2f0c0f247d3c91ce99572318ab3f21227deeb152"
     }
   },
   "hizmetler": {
@@ -237,6 +245,9 @@
     ],
     "artopop-kendin-boya-kutusu": [
       "artopop-kutu-icerigi"
+    ],
+    "kosu-rotasi-3d-sehir-haritasi": [
+      "kosu-rotasi-3d-sehir-haritasi-1"
     ]
   }
 }
