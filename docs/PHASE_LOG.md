@@ -111,3 +111,31 @@ Site tarafındaki önizleme değişikliği tamamlandı; uygulama içi önbellek 
 - Etki: ana sayfanın etkinlik bölümü ve yalnız bu bölüme ait CSS. Risk: mobil kadraj/hizalama. Eski görsel korundu.
 - Doğrulama: Chromium 390/1440 piksel ekranlarda yatay taşma, bozuk görsel ve JavaScript hatası yok. İki görünüm görsel olarak incelendi; WhatsApp paylaşım logosu korundu. `git diff --check` temiz.
 - Yayın: mevcut kullanıcı yayın yetkisiyle master/Coolify akışı. Geri dönüş: bu değişikliğin commit'ini `git revert` ile geri alıp master'a push et; ana sayfa ve CSS içerik eşleşmesini doğrula.
+
+## 2026-10-15 — Canlı site, erişilebilirlik ve rakip denetimi
+
+- İstek: siteyi global standartlar ve benzer rakiplerle baştan sona kontrol et.
+- Sonuç: `docs/SITE_DENETIMI_2026-10-15.txt`; 12 öncelikli bulgu, 6 rakip/süreç örneği, kaynaklar ve ölçüm sınırları.
+- 185 canlı URL HTTP 200; yerel 186 HTML denetimi yüksek/orta 0, düşük 80. İletişim kontrolü hata 0.
+- 10 rota × 3 genişlik = 30 Chromium kontrolü; taşma/bozuk görsel/JS hatası yok. Kontrast, klavye odağı ve lightbox odak kaçışı doğrulandı. Mobil ana sayfa uzunluğu ve üretim notuna bağlı yanlış görsel etiketi önceliklendirildi.
+- Üç kontrollü laboratuvar hız testi; medyan LCP 1,364 sn. PSI API 429; saha verisi ve INP yok, CWV uygunluğu iddia edilmedi.
+- Etki yalnız yerel denetim/rapor dosyaları; canlı değişiklik ve yayın yok. Geri dönüş bu turda eklenen rapor/denetim dosyalarını ve bu kaydı kaldırmaktır.
+- Sonraki adım: rapordaki doğruluk/erişilebilirlik düzeltmeleri, ardından mobil düzen ve teklif akışı. Bu faz denetimle tamamlandı; düzeltmeler uygulanmış sayılmıyor.
+
+## 2026-12-16 — Güncel araştırmaya göre SEO/GEO
+
+- Başlangıç: yerel klasör 7 commit gerideydi; `git pull --ff-only` ile `e1c2fba`'ya getirildi.
+- Etki: site haritasında 193 adrese doğru lastmod (yeni `scripts/sayfa_tarihleri.py`, `content/sayfa-tarihleri.json`); ana sayfada WebSite şeması, LocalBusiness alternateName/logo; kayıtla kanıtlanan 2 ürünün fotoğraf etiketi. 10 HTML + sitemap değişti.
+- Gerekçe, kaynaklar ve sahibin yapacakları: `docs/SEO_GEO_2026-12-16.md`.
+- Doğrulama: iki üretim (ikincisinde değişiklik 0); denetim yüksek/orta 0, düşük 60; iletişim hata 0; JSON-LD hata 0.
+- Yayın yapılmadı. Geri dönüş: bu turun commit'ini `git revert`.
+
+## 2026-12-16 — Derin araştırma; Sevgililer Günü sayfası ve 3D harita genişletmesi
+
+- Araştırma: `reports/Artolyemiz SEO GEO derin araştırma.md` (notlar `research_notes/`; ikisi de git'e eklenmedi).
+- Yeni sayfa `/sevgililer-gunu-hediyesi/` (`scripts/sayfa-uret.py`, SAYFALAR): çift figürü, anlamlı yerin haritası, evcil hayvan, hazır tasarımlar; 8 ürün kartı; son sipariş tarihi `sevgililer_takvimi()` ile SURE'den hesaplanır (yoğun dönem 14 gün + kargo 3 gün), 14 Şubat geçince yıl kendiliğinden atlar. Görseller: kayıtlı atölye fotoğrafları `kalpli-cift-figuru`, `kopek-figur-cift`.
+- `/3d-harita-rota-maketi/`: Kavaklıdere 5K örnek çalışması, "Hangi koşular için?", logo satırı, iki yeni SSS (GPX nereden alınır, maraton bitirene hediye), Sevgililer Günü bağlantısı, bitmiş harita fotoğrafı (`kosu-rotasi-3d-sehir-haritasi-1`). Başlık ve açıklama değiştirilmedi.
+- Blog `3d-baski-hediye-fikirleri`: fiyatlar kaldırıldığı hâlde "fiyatlar ürün sayfalarındaki aralıklardan" diyen cümle düzeltildi; yeni sayfaya bağlantı.
+- Doğrulama: iki üretim (ikincisinde değişiklik 0); 195 sayfa denetimi yüksek/orta 0, düşük 60; iletişim hata 0; yeni ve harita sayfasında JSON-LD geçerli; yerel sunucuda iki sayfa açıldı, bozuk görsel 0.
+- Sahibin teyidi gereken: önerilen son sipariş tarihleri (kargo 28 Ocak, elden 31 Ocak 2027).
+- Yayın yapılmadı. Geri dönüş: bu turun commit'ini `git revert`.

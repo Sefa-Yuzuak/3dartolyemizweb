@@ -97,7 +97,9 @@ def plan_cikar(klasor: Path, urunler: list, etiketler: set, secim: dict) -> dict
     urun = {"slug": slug, "ad": klasor.name, "kategori": bilgi.get("kategori") or TUR_KATEGORI[bilgi["tur"]],
             "tur": bilgi["tur"], "etiketler": etk, "aciklama": bilgi["aciklama"], "ayirt": bilgi["ayirt"],
             "gorsel": f"/assets/img/urun/{slug}.webp", "alt": bilgi.get("alt") or bilgi["aciklama"].rstrip("."),
-            "one_cikan": bilgi.get("one_cikan", "").lower() in ("evet", "true", "1"), "eski": []}
+            "one_cikan": bilgi.get("one_cikan", "").lower() in ("evet", "true", "1"), "eski": [],
+            # ana gorsel sahibin kendi fotografi: sayfada "kendi uretimimizden" yazar
+            "foto": "atolye"}
     return {"tur": "yeni", "urun": urun, "ana": fotolar[0], "serit": fotolar[1:], "bilgi": bilgi}
 
 

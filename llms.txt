@@ -17,6 +17,7 @@ Ankara Yenimahalle'de kendi atölyesinde 3D baskı yapan küçük işletme: foto
 - [STL dosyası bastırma](https://artolyemiz.com/stl-dosyasi-bastirma/): Elinizdeki STL, 3MF ya da OBJ dosyasını Ankara'da basıyoruz; dosyanız yoksa modeli biz çıkarıyoruz. Dosyayı görüp fiyat teklifi veriyoruz. Türkiye geneli kargo.
 - [3D yazıcı kursu ve eğitimi](https://artolyemiz.com/3d-yazici-egitimi/): 3D yazıcı kullanımı, baskı ayarları, boyama teknikleri ve 3D baskıyla iş kurma eğitimi. Online ya da Ankara'da yüz yüze; konuya göre fiyat teklifi veriyoruz.
 - [Ankara'da 3D yazıcı tamiri](https://artolyemiz.com/3d-yazici-tamiri-ankara/): Ankara içinde 3D yazıcı tamiri ve bakımı. Yazıcınızın modelini ve sorunu WhatsApp'tan yazın, ne yapılabileceğini ve ücretini konuşalım.
+- [Kişiye özel Sevgililer Günü hediyesi](https://artolyemiz.com/sevgililer-gunu-hediyesi/): Sevgiliye kişiye özel hediye: fotoğraftan çift figürü, tanıştığınız yerin 3D haritası, isimli tasarımlar. Ankara'da üretim, Türkiye geneli kargo.
 
 ## Fiyat
 Ürün fiyatı sitede yazmaz: Kişiye özel ürün olduğu için lütfen fiyat teklifi alınız. Fiyatı boy, detay ve boya işçiliği belirler; teklif WhatsApp'tan görsel ya da fikir gönderilerek alınır.
@@ -237,6 +238,8 @@ Ankara Yenimahalle'de kendi atölyesinde 3D baskı yapan küçük işletme: foto
 - Ödeme nasıl yapılıyor, taksit var mı? Modelin videosunu onayladığınızda kapora alıp baskıya geçiyoruz; kalan tutarı ürün bitince, videosunu gördükten sonra ödüyorsunuz. Taksit imkânımız yok.
 - Elimde 3D model var, sadece baskı yaptırabilir miyim? Evet. Hazır modeliniz varsa doğrudan basıyoruz; yoksa modeli biz tasarlıyoruz.
 - Strava rotamdan 3D harita yapılır mı? Evet. Rotayı Strava ya da Garmin'den GPX dosyası olarak dışa aktarıp ya da rota ekranının görüntüsünü WhatsApp'tan gönderin; haritaya biz işliyoruz.
+- GPX dosyasını nereden alırım? Strava'da aktiviteyi bilgisayardan açınca menüde GPX olarak dışa aktarma seçeneği var; Garmin Connect'te de aynı seçenek bulunuyor. Bulamazsanız rota ekranının görüntüsü de yeterli.
+- Maraton bitiren birine ne hediye alınır? Koştuğu rotanın kabartma 3D haritası: rota renkli bir çizgiyle işleniyor, altına adı, mesafe ve tarih yazılıyor. İsterseniz fotoğrafından koşucu figürünü de modelleyip haritanın üstüne yerleştiriyoruz.
 - Koşu kulübümüzün her üyesi için yaptırabilir miyiz? Evet. Aynı haritayı kulüp üyeleri için çoğaltıyoruz; her birine isim de yazılabiliyor. Adedi yazın, teklifi ona göre verelim.
 - Haritanın üstüne figür eklenebilir mi? Evet. Koşucunun fotoğrafından figürünü modelleyip haritanın üstüne yerleştiriyoruz.
 - Yalnız bir yerin haritası olur mu, rota şart mı? Rota şart değil. Bir mahallenin ya da şehrin haritasını basıp önemli bir noktayı işaretleyebiliyoruz.
@@ -258,6 +261,11 @@ Ankara Yenimahalle'de kendi atölyesinde 3D baskı yapan küçük işletme: foto
 - YouTube'dan izleyerek öğrenemez miyim? Temel kullanımı öğrenebilirsiniz; ama ayar, boyama ve satış tarafı uygulamayla oturuyor. Eğitimde kendi atölyemizde kullandığımız yöntemleri anlatıyoruz.
 - Ankara dışına tamir hizmeti veriyor musunuz? Tamir hizmetimiz Ankara içinde. Kullanım ve ayar sorunları için online eğitim verebiliyoruz.
 - Tamir ne kadar tutar? Arızaya ve parça gerekip gerekmediğine göre değişiyor. Sorunu yazdığınızda yaklaşık tutarı söylüyoruz.
+- Sevgililer Günü'ne yetişmesi için en geç ne zaman sipariş vermeliyim? 2027 Sevgililer Günü 14 Şubat Pazar. Bu dönemde iş yoğunluğu arttığı için hazırlık süresi 10-14 güne çıkabiliyor, kargo da 2-3 gün sürüyor. Kargoyla gönderilecek siparişleri en geç 28 Ocak, Ankara içinde elden teslim alacağınız siparişleri en geç 31 Ocak tarihine kadar vermenizi öneriyoruz.
+- Sevgiliye kişiye özel ne hediye alınır? Fotoğrafınızdan çift figürü, tanıştığınız yerin kabartma 3D haritası, evcil hayvanınızın figürü ya da kaidesine isim ve tarih yazılan bir tasarım. Hepsini sizin fotoğrafınıza ve isteğinize göre üretiyoruz.
+- Çift figürü için nasıl bir fotoğraf gerekiyor? İkinizin de yüzünün net göründüğü bir fotoğraf yeterli. Birden fazla açı varsa benzerlik daha yüksek çıkıyor.
+- Ödeme nasıl yapılıyor, taksit var mı? Modelin videosunu onayladığınızda kapora alıp baskıya geçiyoruz; kalan tutarı ürün bitince, videosunu gördükten sonra ödüyorsunuz. Taksit imkânımız yok.
+- Ankara dışına gönderiyor musunuz? Evet, Türkiye'nin her yerine güvenli kargo ile gönderiyoruz. Ankara içindeyseniz elden de teslim edebiliyoruz.
 
 ## Notlar
 - Malzeme işin gereğine göre seçilir: ince detayda SLA reçine, dekor/hediyelik/maketin çoğunda PLA, dayanımda PETG, esnek parçada TPU.

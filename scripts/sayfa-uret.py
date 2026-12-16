@@ -23,6 +23,7 @@ import html
 import io
 import json
 import re
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -42,12 +43,25 @@ TEL = "https://wa.me/905441885744?text=Merhaba%2C%20siteniz%20%C3%BCzerinden%20u
 TEKLIF = "Kişiye özel ürün olduğu için lütfen fiyat teklifi alınız."
 
 
+def kendi_fotografi(u: dict, kaynakli: set) -> bool:
+    """Ana fotografin atolyenin kendi cekimi oldugu KAYITLA biliniyorsa True.
+
+    Kanit uc yoldan biri: tarihli uretim notu; urunler.json'da "foto": "atolye"
+    (foto-ekle.py sahibin kendi fotografindan urun acarken yazar); ya da ana gorsel
+    gorsel-secimleri.json'da arsiv kaynagi ve SHA-256'siyla kayitli. Kaydi olmayan
+    urun "Gorsel temsilidir" kalir: kanitsiz toplu degisiklik yapilmaz (denetim 15.10.2026, P1/03).
+    """
+    return bool(u.get("uretim_notu")) or u.get("foto") == "atolye" or u["gorsel"] in kaynakli
+
+
 def urunleri_oku() -> list:
     urunler = json.load(io.open(KOK / "content" / "urunler.json", encoding="utf-8"))
+    secim = json.load(io.open(KOK / "content" / "gorsel-secimleri.json", encoding="utf-8"))
+    kaynakli = {f["src"] for f in secim["fotograflar"].values() if f.get("source_sha256")}
     for u in urunler:
         u["kart_gorsel"] = u["gorsel"].replace(".webp", "-sm.webp")
         u["not"] = ("Fotoğraf kendi üretimimizden bir örnektir"
-                    if u.get("uretim_notu") else "Görsel temsilidir")
+                    if kendi_fotografi(u, kaynakli) else "Görsel temsilidir")
         u["wa"] = wa_link(u["ad"], f"{ALAN}/urun/{u['slug']}/")
         for yol in (u["gorsel"], u["kart_gorsel"]):
             if not (KOK / yol.lstrip("/")).exists():
@@ -83,6 +97,33 @@ SURE = ("Genellikle 3-7 gün içinde hazırlanıp kargoya veriliyor. Elle boyana
 SSS_ODEME = ("Ödeme nasıl yapılıyor, taksit var mı?",
              "Modelin videosunu onayladığınızda kapora alıp baskıya geçiyoruz; kalan tutarı ürün "
              "bitince, videosunu gördükten sonra ödüyorsunuz. Taksit imkânımız yok.")
+
+AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos",
+         "Eylül", "Ekim", "Kasım", "Aralık"]
+GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+
+
+def sevgililer_takvimi() -> dict:
+    """Siradaki 14 Subat ve onerilen son siparis gunleri (Turkiye saati).
+
+    Hesap SURE'den: yogun donemde hazirlik 10-14 gune cikabiliyor, kargo 2-3 gun.
+    Kargoyla: 14 + 3 = 17 gun once; Ankara ici elden: 14 gun once. Sayfa her
+    uretimde siradaki yila gore yazilir, 14 Subat gecince kendiliginden yil atlar."""
+    bugun = datetime.now(timezone(timedelta(hours=3))).date()
+    gun = date(bugun.year, 2, 14)
+    if bugun > gun:
+        gun = date(bugun.year + 1, 2, 14)
+    yaz = lambda t: f"{t.day} {AYLAR[t.month - 1]}"  # noqa: E731
+    return {"yil": gun.year, "gun": f"{yaz(gun)} {GUNLER[gun.weekday()]}",
+            "kargo": yaz(gun - timedelta(days=17)), "elden": yaz(gun - timedelta(days=14))}
+
+
+SEVGILI = sevgililer_takvimi()
+SEVGILI_SON = (f"{SEVGILI['yil']} Sevgililer Günü {SEVGILI['gun']}. Bu dönemde iş yoğunluğu "
+               "arttığı için hazırlık süresi 10-14 güne çıkabiliyor, kargo da 2-3 gün sürüyor. "
+               f"Kargoyla gönderilecek siparişleri en geç {SEVGILI['kargo']}, Ankara içinde elden "
+               f"teslim alacağınız siparişleri en geç {SEVGILI['elden']} tarihine kadar vermenizi "
+               "öneriyoruz.")
 
 SAYFALAR = [
     {
@@ -305,18 +346,35 @@ SAYFALAR = [
                   "Tur, parkur ya da doğa yürüyüşü rotasını aynı yöntemle haritaya işliyoruz."),
                  ("Anlamlı bir yerin haritası",
                   "Tanıştığınız mahalle, büyüdüğünüz sokak, evlendiğiniz şehir: rota yerine bir "
-                  "işaretle gösteriyoruz."),
+                  "işaretle gösteriyoruz. Yıldönümü ve "
+                  '<a href="/sevgililer-gunu-hediyesi/">Sevgililer Günü hediyesi</a> olarak da güzel.'),
                  ("Kulüp ve kurum hediyesi",
                   'Kulüp adı, etkinlik ve tarihle; aynı haritayı ekibin her üyesi için çoğaltıyoruz. '
                   '<a href="/etiket/toplu-siparis/">Toplu sipariş</a>.'),
              ]},
-            {"h2": "Örnek çalışma",
+            # 12.2026 arastirmasi: AI cevaplari ilk elden ornek ve soruyla birebir
+            # ortusen paragraf alintiliyor. Olgular urunler.json'daki kayittan
+            # (Kavaklidere ilk 5K, logo/ad/mesafe/tarih seridi, kosucu figuru).
+            {"h2": "Örnek çalışma: Kavaklıdere 5K haritası",
+             "p": ["Bir koşu kulübünün Kavaklıdere'deki ilk 5K koşusu için yaptığımız harita. "
+                   "Bina blokları kabartma, parklar yeşil, rota kırmızı ve yükseltili. Alt şeritte "
+                   "kulübün logosu, adı, koşunun mesafesi ve tarihi yazıyor; bitmiş hâlinde "
+                   "haritanın üstünde koşucu figürü duruyor. Sayfanın üstündeki fotoğraf bitmiş "
+                   "haritayı, aşağıdaki kart yazıcıda basılırken hâlini gösteriyor; ikisi de "
+                   "atölyemizde çekildi."],
              "urun_kartlari": ["kosu-rotasi-3d-sehir-haritasi"]},
+            {"h2": "Hangi koşular için?",
+             "liste": ["İlk 5K ya da 10K: koşuya yeni başlayan birine ilk yarışının hatırası.",
+                       "Yarı maraton ve maraton: bitirilen yarışın rotası, mesafe ve tarihle.",
+                       "Kulüp koşuları ve kurum etkinlikleri: aynı harita her katılımcıya, "
+                       "isterseniz her birine kendi adıyla.",
+                       "Bisiklet turları ve doğa yürüyüşleri: parkur aynı yöntemle işleniyor."]},
             {"h2": "Ne göndermeniz gerekiyor?",
              "liste": ["Rota: Strava ya da Garmin'den GPX dosyası, rota ekranının görüntüsü ya da "
                        "haritada çizdiğiniz yol.",
                        "Haritaya girecek bölge: rotanın çevresi mi, bütün mahalle mi?",
-                       "Yazı: kulübün ya da etkinliğin adı ve tarih.",
+                       "Yazı: kulübün ya da etkinliğin adı, mesafe ve tarih.",
+                       "Logo: kulübün logosu varsa alt şeride koyuyoruz.",
                        "Figür isterseniz koşucunun fotoğrafı; figürü fotoğraftan modelliyoruz.",
                        "Kaç adet olacağı: kulüp üyeleri için çoğaltılacak mı?"]},
             {"h2": "Nasıl ilerliyoruz?", "liste": SUREC},
@@ -328,6 +386,14 @@ SAYFALAR = [
             ("Strava rotamdan 3D harita yapılır mı?",
              "Evet. Rotayı Strava ya da Garmin'den GPX dosyası olarak dışa aktarıp ya da rota "
              "ekranının görüntüsünü WhatsApp'tan gönderin; haritaya biz işliyoruz."),
+            ("GPX dosyasını nereden alırım?",
+             "Strava'da aktiviteyi bilgisayardan açınca menüde GPX olarak dışa aktarma seçeneği "
+             "var; Garmin Connect'te de aynı seçenek bulunuyor. Bulamazsanız rota ekranının "
+             "görüntüsü de yeterli."),
+            ("Maraton bitiren birine ne hediye alınır?",
+             "Koştuğu rotanın kabartma 3D haritası: rota renkli bir çizgiyle işleniyor, altına "
+             "adı, mesafe ve tarih yazılıyor. İsterseniz fotoğrafından koşucu figürünü de "
+             "modelleyip haritanın üstüne yerleştiriyoruz."),
             ("Koşu kulübümüzün her üyesi için yaptırabilir miyiz?",
              "Evet. Aynı haritayı kulüp üyeleri için çoğaltıyoruz; her birine isim de "
              "yazılabiliyor. Adedi yazın, teklifi ona göre verelim."),
@@ -570,6 +636,74 @@ SAYFALAR += [
             ("Tamir ne kadar tutar?",
              "Arızaya ve parça gerekip gerekmediğine göre değişiyor. Sorunu yazdığınızda yaklaşık "
              "tutarı söylüyoruz."),
+        ],
+    },
+    {
+        # 16.12.2026 arastirmasi: "sevgiliye 3d figur", "kisiye ozel sevgililer gunu
+        # hediyesi" aramalarinda rakiplerin ozel gun sayfasi ve son siparis tarihi var,
+        # bizde yoktu. Olgular: hediye fikirleri yazisi (cift figuru en cok istenen),
+        # figur sayfasi (15-20 cm, fotograf), harita sayfasi (anlamli yer), urun
+        # kayitlari (kedili hediyede kaideye isim/tarih, sarilan kedi-kopek anahtarligi).
+        "slug": "sevgililer-gunu-hediyesi",
+        "title": "Sevgililer Günü Hediyesi | Kişiye Özel 3D Figür ve Harita",
+        "desc": "Sevgiliye kişiye özel hediye: fotoğraftan çift figürü, tanıştığınız yerin 3D "
+                "haritası, isimli tasarımlar. Ankara'da üretim, Türkiye geneli kargo.",
+        "h1": "Kişiye özel Sevgililer Günü hediyesi",
+        "lead": "İkinizin fotoğrafından bir figür, tanıştığınız sokağın kabartma haritası ya da "
+                "kaidesinde isminizin yazdığı bir tasarım. Hepsini Ankara'daki atölyemizde "
+                "modelleyip basıyoruz.",
+        "sema": "Service",
+        "sema_ad": "Kişiye özel Sevgililer Günü hediyesi",
+        "bolumler": [
+            {"h2": f"{SEVGILI['yil']} Sevgililer Günü için son sipariş tarihi",
+             "p": [SEVGILI_SON + " Erken yazarsanız modeli onaylamadan önce değişiklik için de "
+                   "zamanımız kalıyor."]},
+            {"h2": "Sevgiliye ne hediye edilir?",
+             "kartlar": [
+                 ("Fotoğraftan çift figürü",
+                  "İkinizin bir fotoğrafından, pop tarzı sevimli ya da gerçekçi oranlı figür. Kişi "
+                  "figürlerini genelde 15-20 cm yapıyor, elle boyuyoruz. "
+                  '<a href="/kisiye-ozel-3d-figur/">Kişiye özel figür</a>.'),
+                 ("Tanıştığınız yerin haritası",
+                  "Tanıştığınız mahalle, ilk buluştuğunuz sokak ya da evlendiğiniz şehir: sokakları "
+                  "kabartma basıyor, o noktayı işaretliyor, altına isimlerinizi ve tarihi yazıyoruz. "
+                  '<a href="/3d-harita-rota-maketi/">3D harita</a>.'),
+                 ("Evcil hayvanınızla",
+                  "Kedinizin ya da köpeğinizin figürü, ya da ikisinin sarılır hâlde durduğu tek "
+                  'anahtarlık. <a href="/etiket/evcil-hayvan-figuru/">Evcil hayvan figürleri</a>.'),
+                 ("Hazır tasarımlar",
+                  "Kedili Sevgililer Günü hediyesinin kaidesine isim ya da tarih ekliyoruz. Takı "
+                  'kutuları ve gece lambaları da var. <a href="/etiket/hediye/">Bütün hediyeler</a>.'),
+             ]},
+            {"h2": "Sevgililer Günü için seçtiklerimiz",
+             "urun_kartlari": ["kedili-sevgililer-gunu-hediyesi", "kisiye-ozel-artopop-aile-figuru",
+                               "evcil-hayvan-anahtarlik", "kisiye-ozel-kedi-figuru",
+                               "kisiye-ozel-kopek-figuru", "ay-gorunumlu-lamba",
+                               "gece-gunduz-taki-kutusu", "artopop-kendin-boya-kutusu"]},
+            {"h2": "Ne göndermeniz gerekiyor?",
+             "liste": ["Figür için: yüzlerin net göründüğü bir fotoğraf; birden fazla açı varsa "
+                       "benzerlik daha yüksek çıkıyor.",
+                       "Harita için: yerin adresi ya da haritada işaretlediğiniz nokta.",
+                       "Yazı: isimler, tarih ya da kısa bir not.",
+                       "Teslim: kargoyla mı, Ankara içinde elden mi?"]},
+            {"h2": "Nasıl ilerliyoruz?", "liste": SUREC},
+            {"h2": "Fiyat",
+             "p": [TEKLIF + " Fiyatı ürünün boyu, kişi sayısı, detay ve boya işçiliği belirliyor. "
+                   "Fotoğrafı ya da fikrinizi WhatsApp'tan gönderin, size özel teklifi verelim."]},
+        ],
+        "sss": [
+            ("Sevgililer Günü'ne yetişmesi için en geç ne zaman sipariş vermeliyim?", SEVGILI_SON),
+            ("Sevgiliye kişiye özel ne hediye alınır?",
+             "Fotoğrafınızdan çift figürü, tanıştığınız yerin kabartma 3D haritası, evcil "
+             "hayvanınızın figürü ya da kaidesine isim ve tarih yazılan bir tasarım. Hepsini "
+             "sizin fotoğrafınıza ve isteğinize göre üretiyoruz."),
+            ("Çift figürü için nasıl bir fotoğraf gerekiyor?",
+             "İkinizin de yüzünün net göründüğü bir fotoğraf yeterli. Birden fazla açı varsa "
+             "benzerlik daha yüksek çıkıyor."),
+            SSS_ODEME,
+            ("Ankara dışına gönderiyor musunuz?",
+             "Evet, Türkiye'nin her yerine güvenli kargo ile gönderiyoruz. Ankara içindeyseniz "
+             "elden de teslim edebiliyoruz."),
         ],
     },
 ]
@@ -1143,9 +1277,13 @@ def anasayfa_guncelle() -> None:
         elif tur == "FAQPage":
             veri["mainEntity"] = [{"@type": "Question", "name": q,
                                    "acceptedAnswer": {"@type": "Answer", "text": c}} for q, c in ANASAYFA_SSS]
+        elif tur == "WebSite":
+            veri = website_sema()
         elif tur == "LocalBusiness":
             veri["@id"] = ALAN + "/#isletme"
             veri.pop("priceRange", None)
+            veri["alternateName"] = MARKA_DIGER_ADLAR
+            veri["logo"] = ALAN + "/assets/img/logo.jpg"
             hizmet = {
                 "Araba ve Motosiklet Maketi": (
                     "Fotoğraftan modellenen, plakası ve platformuyla elle boyanmış 20 cm araba veya "
@@ -1181,7 +1319,25 @@ def anasayfa_guncelle() -> None:
         else:
             continue
         metin = metin[:b.start(2)] + "\n" + json.dumps(veri, ensure_ascii=False, indent=2) + "\n  " + metin[b.end(2):]
+    if '"@type": "WebSite"' not in metin:
+        # Ilk calismada eklenir, sonra yukaridaki dongu gunceller. Yalniz ana sayfada durur:
+        # head_yap alt sayfalara ana sayfanin semalarini tasimaz.
+        blok = ('<script type="application/ld+json">\n' + json.dumps(website_sema(), ensure_ascii=False, indent=2)
+                + "\n  </script>\n")
+        metin = metin.replace('<script type="application/ld+json">', blok + '<script type="application/ld+json">', 1)
     io.open(yol, "w", encoding="utf-8").write(metin)
+
+
+# Arama sonucundaki site adi ve AI asistanlarinin markayi tek varlik olarak tanimasi icin.
+# Hepsi sitede/hesaplarda gercekten kullanilan adlar: logo "3D ARTÖLYEMİZ", alan adi artolyemiz.com.
+MARKA_DIGER_ADLAR = ["3D Artölyemiz", "Artölyemiz", "artolyemiz.com"]
+
+
+def website_sema() -> dict:
+    """Google site adi (site names) icin WebSite; yalniz ana sayfada."""
+    return {"@context": "https://schema.org", "@type": "WebSite", "@id": ALAN + "/#site",
+            "name": "3dartolyemiz", "alternateName": MARKA_DIGER_ADLAR, "url": ALAN + "/",
+            "inLanguage": "tr-TR", "publisher": {"@id": ALAN + "/#isletme"}}
 
 
 def nginx_yonlendirmeleri() -> int:
@@ -1441,3 +1597,7 @@ for sayfa in [KOK / "index.html"] + [KOK / sl / "index.html" for sl in uretilen]
         konu = "3D baskı siparişi"
     sayfa.write_text(baglantilari_hazirla(metin, url, konu), encoding="utf-8")
 print("  WhatsApp bağlantıları: sayfa konusu + kalıcı sayfa adresi")
+
+# En sonda: lastmod sayfalarin SON hâlinden hesaplanir (WhatsApp bağlantıları dahil).
+import sayfa_tarihleri  # noqa: E402
+print(f"  sitemap lastmod: {sayfa_tarihleri.sitemap_guncelle()} adreste tarih degisti")
