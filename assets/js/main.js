@@ -67,61 +67,6 @@
     var closeBtn = menu.querySelector(".mobile-menu-close");
     if(closeBtn) closeBtn.addEventListener("click", closeMenu);
   }
-
-  /* Reveal on scroll */
-  var reveals = document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window && reveals.length){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry, i){
-        if(entry.isIntersecting){
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, {threshold:0.15, rootMargin:"0px 0px -40px 0px"});
-    reveals.forEach(function(el, i){
-      el.style.transitionDelay = (i % 6) * 60 + "ms";
-      io.observe(el);
-    });
-  } else {
-    reveals.forEach(function(el){ el.classList.add("is-visible"); });
-  }
-
-  /* KPI counters: count up from 0 when scrolled into view */
-  var statNums = document.querySelectorAll(".stat-num");
-  if(statNums.length){
-    var animateCount = function(el){
-      var target = parseInt(el.getAttribute("data-target"), 10) || 0;
-      var suffix = el.getAttribute("data-suffix") || "";
-      var duration = 1400;
-      var start = null;
-      var step = function(ts){
-        if(start === null) start = ts;
-        var progress = Math.min((ts - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.floor(eased * target).toLocaleString("tr-TR") + suffix;
-        if(progress < 1) requestAnimationFrame(step);
-        else el.textContent = target.toLocaleString("tr-TR") + suffix;
-      };
-      requestAnimationFrame(step);
-    };
-    if("IntersectionObserver" in window){
-      var statIo = new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          if(entry.isIntersecting){
-            animateCount(entry.target);
-            statIo.unobserve(entry.target);
-          }
-        });
-      }, {threshold:0.4});
-      statNums.forEach(function(el){ statIo.observe(el); });
-    } else {
-      statNums.forEach(function(el){
-        el.textContent = (el.getAttribute("data-target") || "0") + (el.getAttribute("data-suffix") || "");
-      });
-    }
-  }
-
 })();
 
 /* TikTok gomusu yalnizca istekle. Olculdu (PSI 13.09.2026): otomatik gomu ana sayfayi
@@ -192,5 +137,56 @@
       f.setAttribute("allowfullscreen", "");
       b.replaceWith(f);
     });
+  });
+})();
+
+/* Urun sayfasi: secilen boy, adet, boya ve tarih WhatsApp taslagina eklenir. Veri siteye gitmez. */
+(function(){
+  var f = document.querySelector("form.teklif");
+  if(!f) return;
+  var a = f.parentNode.querySelector('a[href^="https://wa.me/"]');
+  if(!a) return;
+  f.hidden = false;
+  f.addEventListener("submit", function(e){ e.preventDefault(); });
+  var ilk = new URL(a.href);
+  var mesaj = ilk.searchParams.get("text") || "";
+  f.addEventListener("input", function(){
+    var t = f.tarih.value ? f.tarih.value.split("-").reverse().join(".") : "";
+    var ek = [["Boy", f.boy.value.trim()], ["Adet", f.adet.value], ["Boya", f.boya.value], ["Gereken tarih", t]]
+      .filter(function(x){ return x[1]; }).map(function(x){ return x[0] + ": " + x[1]; }).join("\n");
+    var bol = mesaj.lastIndexOf("\nhttps://");
+    var yeni = ek ? (bol < 0 ? mesaj + "\n" + ek : mesaj.slice(0, bol) + "\n" + ek + mesaj.slice(bol)) : mesaj;
+    a.href = ilk.origin + ilk.pathname + "?text=" + encodeURIComponent(yeni);
+  });
+})();
+
+/* Katalog aramasi: dizin ilk harfte bir kez yuklenir. */
+(function(){
+  var q = document.getElementById("katalog-q");
+  if(!q) return;
+  var kutu = document.getElementById("katalog-sonuc"), say = document.getElementById("katalog-say");
+  var veri = null;
+  q.closest(".katalog-ara").hidden = false;
+  function duz(s){ return s.toLocaleLowerCase("tr").replace(/[çğıöşüâ]/g, function(c){ return {"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u","â":"a"}[c]; }); }
+  function ciz(){
+    var k = duz(q.value.trim()).split(/\s+/).filter(Boolean);
+    kutu.textContent = ""; say.textContent = "";
+    if(!k.length || !veri) return;
+    var bulunan = veri.filter(function(u){ return k.every(function(x){ return u.ara.indexOf(x) > -1; }); });
+    say.textContent = bulunan.length ? bulunan.length + " çalışma bulundu" : "Katalogda yok. İstediğiniz ürünü WhatsApp'tan yazın, yapabiliyoruz.";
+    bulunan.slice(0, 12).forEach(function(u){
+      var d = document.createElement("div"), m = document.createElement("div"), i = document.createElement("img");
+      var g = document.createElement("div"), h = document.createElement("h3"), a = document.createElement("a");
+      d.className = "product-card"; m.className = "product-media"; g.className = "product-body";
+      i.src = u.gorsel; i.alt = ""; i.width = 450; i.height = 600;
+      a.href = "/urun/" + u.slug + "/"; a.textContent = u.ad;
+      m.appendChild(i); h.appendChild(a); g.appendChild(h); d.appendChild(m); d.appendChild(g); kutu.appendChild(d);
+    });
+  }
+  q.addEventListener("input", function(){
+    if(veri){ ciz(); return; }
+    fetch("/urun/arama.json").then(function(r){ return r.json(); }).then(function(d){
+      veri = d.map(function(x){ return {ad:x[0], slug:x[1], gorsel:x[2], ara:duz(x.join(" "))}; }); ciz();
+    }).catch(function(){ say.textContent = "Arama şu an açılamadı; aşağıdaki listeden bakabilirsiniz."; });
   });
 })();

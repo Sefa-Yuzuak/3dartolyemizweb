@@ -139,3 +139,15 @@ Site tarafındaki önizleme değişikliği tamamlandı; uygulama içi önbellek 
 - Doğrulama: iki üretim (ikincisinde değişiklik 0); 195 sayfa denetimi yüksek/orta 0, düşük 60; iletişim hata 0; yeni ve harita sayfasında JSON-LD geçerli; yerel sunucuda iki sayfa açıldı, bozuk görsel 0.
 - Sahibin teyidi gereken: önerilen son sipariş tarihleri (kargo 28 Ocak, elden 31 Ocak 2027).
 - Yayın yapılmadı. Geri dönüş: bu turun commit'ini `git revert`.
+
+## 2026-12-28 — Sade tasarım ve kısa ana sayfa
+
+- İstek: siteyi derin araştırmayla yenile; sakin, göz yormayan, karmaşık olmayan düzen.
+- Ana sayfa: fotoğraflı giriş, altı iş türü, sipariş adımları, sekiz seçilmiş iş, yorumlar, etkinlik, SSS, konum, üç yazı. Telefonda (375 px) yükseklik 35.302 → yaklaşık 10.300 px. Kayan şeritler, 34 karelik galeri ve üretim videoları ana sayfadan çıktı; işler `/urun/`, üretim `/atolyemiz/` sayfasında.
+- Sayı bandı kaldırıldı: HTML notuna göre sayılar ölçülenin iki katıydı (ölçülen: 397 sipariş, 172 figür, yaklaşık 4.518 parça).
+- `ANA_VITRIN`: yalnız fotoğrafı kendi üretimimiz diye kayıtlı sekiz ürün. Bölüm başındaki yorum sayısı 3; kalanı "diğer yorumlar" altında.
+- Yeni: `/urun/` araması (`urun/arama.json`), ürün sayfasında WhatsApp taslağına boy/adet/boya/tarih ekleyen form (siteye veri gitmez), CSS/JS için içerikten sürüm damgası.
+- Renk: düğme ve bağlantı koyulaştırıldı (AA); gölge, eğik kart ve kaydırma animasyonu kaldırıldı.
+- `assets/js/gallery.js` ve `scripts/galeri-html.py` artık sayfalarda kullanılmıyor; silinmedi.
+- Fiyat eklenmedi; iletişim çubuğu, paylaşım görseli ve geliştirici notu korundu. Geniş ekranda çubuk gizlenir, üstteki WhatsApp düğmesi kalır.
+- Geri dönüş: bu turun commit'ini `git revert`.

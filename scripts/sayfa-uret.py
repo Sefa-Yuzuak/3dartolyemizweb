@@ -20,6 +20,7 @@ llms.txt ve nginx'teki eski magaza yonlendirmeleri bu iki dosyadan uretilir.
 from __future__ import annotations
 
 import html
+import hashlib
 import io
 import json
 import re
@@ -906,6 +907,17 @@ def govde_uret(s: dict) -> str:
 # (Search Console bunu bildirdi). Bu yuzden her katalog urunu kendi sayfasini alir,
 # ana sayfadaki ItemList ise ozet bicime duser: yalnizca @type, position ve url.
 
+#: Secimler yalniz WhatsApp taslagina eklenir; siteye hicbir sey kaydedilmez (main.js).
+TEKLIF_FORMU = """          <form class="teklif" hidden>
+            <p class="teklif-bas">Mesaja ayrıntı ekleyin (isteğe bağlı)</p>
+            <label>Boy <input name="boy" placeholder="örn. 15 cm" autocomplete="off"></label>
+            <label>Adet <input name="adet" type="number" min="1" inputmode="numeric" placeholder="1"></label>
+            <label>Boya <select name="boya"><option value="">Seçin</option><option>Elle boyalı</option><option>Boyasız</option></select></label>
+            <label>Gereken tarih <input name="tarih" type="date"></label>
+          </form>
+"""
+
+
 def urun_sayfasi(u: dict) -> str:
     url = f"{ALAN}/urun/{u['slug']}/"
     semalar = [
@@ -956,6 +968,7 @@ def urun_sayfasi(u: dict) -> str:
         'Ne istediğinizi yazın, birlikte netleştirelim.</p>\n'
         '          <div class="hero-ctas"><a class="btn btn-primary" href="' + u["wa"] + '" target="_blank" rel="noopener">'
         'WhatsApp\'tan fiyat teklifi al</a>' + instagram_dugmesi() + '</div>\n'
+        + TEKLIF_FORMU +
         '          <ul class="etiketler" aria-label="Etiketler">'
         + "".join(f'<li><a href="/etiket/{e}/">{ETIKET[e]["ad"]}</a></li>' for e in u["etiketler"])
         + '</ul>\n'
@@ -1063,7 +1076,9 @@ def urun_dizini(urunler: list) -> str:
         '      <p class="price-badge price-badge--teklif">' + TEKLIF + '</p>\n'
         '    </div>\n  </section>\n\n'
         '  <section>\n    <div class="container">\n'
-        '      <div class="section-head reveal"><h2>En çok sorulanlar</h2></div>\n'
+        '      <div class="katalog-ara" hidden><label for="katalog-q">Katalogda ara</label>'
+        '<input id="katalog-q" type="search" placeholder="Örn. kedi, Porsche, lamba" autocomplete="off">'
+        '<p id="katalog-say" role="status"></p><div class="product-grid" id="katalog-sonuc"></div></div>\n'
         + etiket_dugmeleri() + '\n'
         + "\n".join(gruplar) + '\n'
         '    </div>\n  </section>\n\n'
@@ -1204,7 +1219,7 @@ def isaret_doldur(metin: str, ad: str, icerik: str) -> str:
 GOOGLE_YER = "ChIJnxfXv0BJ0xQRLaCK4up25iE"
 AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos",
          "Eylül", "Ekim", "Kasım", "Aralık")
-ANA_YORUM_SAYISI = 6
+ANA_YORUM_SAYISI = 3
 
 
 def tarih_tr(iso: str) -> str:
@@ -1248,12 +1263,19 @@ def yorumlar_html() -> str:
     return "\n".join(parca)
 
 
+#: Ana sayfadaki sekiz is. 28.12.2026: 13 kart + 32 urunluk iki kayan serit + 34 karelik
+#: galeri telefonda sayfayi 43 ekrana cikariyordu; tamami /urun/ ve /atolyemiz/ sayfalarinda.
+ANA_VITRIN = ["kisiye-ozel-kopek-figuru", "renault-megane-araba-maketi", "pop-tarzi-futbolcu-figuru",
+              "cub-motosiklet-maketi", "kisiye-ozel-kedi-figuru", "kosu-rotasi-3d-sehir-haritasi",
+              "artopop-kendin-boya-kutusu", "toplu-anahtarlik-siparisi"]
+
+
 def anasayfa_guncelle() -> None:
     """index.html'in uretilen alanlari: one cikan urunler, etiket dugmeleri, SSS, Google yorumlari,
     ve JSON-LD (LocalBusiness, FAQPage, ItemList)."""
     yol = KOK / "index.html"
     metin = io.open(yol, encoding="utf-8").read()
-    one = [u for u in URUNLER if u["one_cikan"]]
+    one = [URUN[s] for s in ANA_VITRIN]
     katalog = (etiket_dugmeleri() + '\n      <div class="product-grid">\n'
                + "\n".join(urun_karti(u) for u in one) + '\n      </div>\n'
                f'      <p class="katalog-tumu"><a class="btn btn-secondary" href="/urun/">Tüm {len(URUNLER)} '
@@ -1455,6 +1477,9 @@ for u in URUNLER:
     io.open(hedef / "index.html", "w", encoding="utf-8").write(urun_sayfasi(u))
 (KOK / "urun").mkdir(exist_ok=True)
 io.open(KOK / "urun" / "index.html", "w", encoding="utf-8").write(urun_dizini(URUNLER))
+io.open(KOK / "urun" / "arama.json", "w", encoding="utf-8", newline="\n").write(json.dumps(
+    [[u["ad"], u["slug"], u["kart_gorsel"], u["kategori"], " ".join(ETIKET[e]["ad"] for e in u["etiketler"])]
+     for u in URUNLER], ensure_ascii=False, separators=(",", ":")))
 print(f"  {len(URUNLER)} urun sayfasi + /urun/ liste sayfasi uretildi")
 for e in ETIKETLER:
     if not etiket_urunleri(e["slug"]):
@@ -1484,20 +1509,7 @@ ana = isaret_doldur(ana, "BLOG", '      <div class="blog-grid">\n'
                     + "\n".join(blog.yazi_karti(y) for y in blog.YAZILAR[:3]) + "\n      </div>")
 
 
-def vitrin_seridi(us: list, ters: bool) -> str:
-    """Kayan serit: urunler iki kez yazilir (sonsuz dongu); ikinci kopya ekran okuyucudan gizli."""
-    def kart(u, kopya):
-        ek = ' class="kopya" aria-hidden="true" tabindex="-1"' if kopya else ""
-        return (f'<a href="/urun/{u["slug"]}/"{ek}><img src="{u["kart_gorsel"]}" alt="{"" if kopya else u["alt"]}" '
-                f'width="450" height="600" loading="lazy" decoding="async"><span>{u["ad"]}</span></a>')
-    return (f'    <div class="vitrin-serit{" vitrin-serit--ters" if ters else ""}">'
-            + "".join(kart(u, False) for u in us) + "".join(kart(u, True) for u in us) + "</div>")
-
-
-# en yeni 32 urun (urunler.json'a sona eklenir) iki serit hâlinde
-yeniler = URUNLER[-32:][::-1]
 ana = isaret_doldur(ana, "SIPARIS_VIDEO", "        " + blog.video_html("siparis-adimlari"))
-ana = isaret_doldur(ana, "VITRIN", vitrin_seridi(yeniler[:16], False) + "\n" + vitrin_seridi(yeniler[16:], True))
 io.open(KOK / "index.html", "w", encoding="utf-8").write(ana)
 print(f"  {len(blog.YAZILAR)} blog yazisi + /blog/ + /atolyemiz/ uretildi")
 
@@ -1588,6 +1600,10 @@ io.open(KOK / "llms.txt", "w", encoding="utf-8").write(llms_uret())
 print("  llms.txt yazildi")
 print(f"{len(uretilen)} hizmet sayfasi + {len(URUNLER)} urun sayfasi uretildi.")
 
+# CSS/JS adresi icerikten damgalanir: dosyalar 30 gun onbellekte, elle surum unutuluyordu.
+SURUM = {a: hashlib.sha1((KOK / a).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
+         for a in ("assets/css/style.css", "assets/js/main.js")}
+
 # Bağlam her sayfanın statik HTML'ine yazılır; mobil, masaüstü ve JS kapalıyken aynı hedef.
 for sayfa in [KOK / "index.html"] + [KOK / sl / "index.html" for sl in uretilen] + list((KOK / "urun").rglob("index.html")) + list((KOK / "etiket").rglob("index.html")) + list((KOK / "blog").rglob("index.html")) + [KOK / "atolyemiz/index.html", KOK / "gizlilik/index.html"]:
     metin = sayfa.read_text(encoding="utf-8")
@@ -1595,6 +1611,7 @@ for sayfa in [KOK / "index.html"] + [KOK / sl / "index.html" for sl in uretilen]
     konu = re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', metin, re.S).group(1)).strip()
     if sayfa == KOK / "index.html":
         konu = "3D baskı siparişi"
+    metin = re.sub(r'(assets/(?:css/style\.css|js/main\.js))\?v=[\w]+', lambda m: f"{m.group(1)}?v={SURUM[m.group(1)]}", metin)
     sayfa.write_text(baglantilari_hazirla(metin, url, konu), encoding="utf-8")
 print("  WhatsApp bağlantıları: sayfa konusu + kalıcı sayfa adresi")
 
