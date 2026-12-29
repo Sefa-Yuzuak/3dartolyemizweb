@@ -30,7 +30,7 @@ from urllib.parse import quote
 
 import blog
 import gorseller
-from urun_icerik import urun_icerik
+from urun_icerik import kunye, urun_icerik, urun_kunyesi
 from iletisim import wa_link, instagram_dugmesi, baglantilari_hazirla
 
 KOK = Path(__file__).resolve().parent.parent
@@ -252,6 +252,7 @@ SAYFALAR = [
             ("Figürler kaç santim oluyor?",
              "Kişi figürlerini genelde 15-20 cm yapıyoruz; anahtarlık boyu 5-7 cm. 3 cm gibi çok "
              "küçük ve detaylı işler reçineyle basılıyor, o da maliyeti artırıyor."),
+            ("Figür ne kadar sürede hazır olur?", SURE),
             SSS_ODEME,
             ("Anime ya da oyun karakteri figürü yapıyor musunuz?",
              "Evet. Katalogda anime tarzı, chibi tarzı ve oyun karakteri figürleri var. İnce detay "
@@ -849,6 +850,23 @@ def bolum_uret(b: dict) -> str:
     return "\n".join(p)
 
 
+#: Hizmet sayfalarinin ilk ekranindaki bilgi kutusu. Her deger ayni sayfanin metninde yazili.
+KUNYE = {
+    'ankara-3d-baski': [('Malzeme', 'Reçine, PLA, PETG, TPU'), ('Hazırlık', 'Genellikle 3-7 gün'), ('Teslim', "Ankara'da elden, Türkiye'ye kargo"), ('Gereken', 'Dosya, fotoğraf ya da fikir')],
+    'kisiye-ozel-3d-figur': [('Boy', 'Genelde 15-20 cm'), ('Hazırlık', 'Genellikle 3-7 gün'), ('Boya', 'Elle; isterseniz boyasız'), ('Gereken', 'Yüzün net göründüğü bir fotoğraf')],
+    '3d-baski-maket': [('Boy', 'Genelde 20 cm'), ('Hazırlık', 'Genellikle 3-7 gün'), ('Boya', 'Elle; plakası ve platformuyla'), ('Gereken', 'Aracınızın fotoğrafı')],
+    '3d-harita-rota-maketi': [('Hazırlık', 'Genellikle 3-7 gün'), ('Teslim', "Ankara'da elden, Türkiye'ye kargo"), ('Gereken', 'GPX dosyası ya da rota görüntüsü'), ('Üstünde', 'Rota, ad, mesafe ve tarih')],
+    'dogum-gunu-boyama-atolyesi': [('Süre', 'Ortalama 45 dakika'), ('Grup', '8-10 çocuk'), ('Yaş', '5-12 için ideal'), ('Malzeme', 'Boya ve figürler dahil')],
+    'stl-dosyasi-bastirma': [('Dosya', 'STL, 3MF ya da OBJ'), ('Malzeme', 'Reçine, PLA, PETG, TPU'), ('Hazırlık', 'Genellikle 3-7 gün'), ('Teslim', "Ankara'da elden, Türkiye'ye kargo")],
+    '3d-yazici-egitimi': [('Süre', 'Hobi 1 saat, ticari 2 saat'), ('Yer', "Online ya da Ankara'da yüz yüze")],
+    "sevgililer-gunu-hediyesi": [("Kargoyla son sipariş", SEVGILI["kargo"]), ("Elden son sipariş", SEVGILI["elden"]),
+                                 ("Figür boyu", "Genelde 15-20 cm"), ("Gereken", "İkinizin net bir fotoğrafı")],
+}
+#: Modeli musteri icin cizdigimiz isler (SSS_ODEME ile ayni soz).
+ONAY_SOZU = "Modelin videosunu görüp onaylamadan ödeme almıyoruz."
+ONAYLI = {"kisiye-ozel-3d-figur", "3d-baski-maket", "3d-harita-rota-maketi", "sevgililer-gunu-hediyesi"}
+
+
 def govde_uret(s: dict) -> str:
     parcalar = [f'''<main id="main">
   <section class="hero hero--sayfa">
@@ -857,6 +875,8 @@ def govde_uret(s: dict) -> str:
       <h1>{s["h1"]}</h1>
       <p class="lead">{s["lead"]}</p>
       <div class="hero-ctas"><a class="btn btn-primary" href="{TEL}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>{instagram_dugmesi()}</div>
+      {f'<p class="soz">{ONAY_SOZU}</p>' if s["slug"] in ONAYLI else ""}
+      {kunye(KUNYE[s["slug"]]) if s["slug"] in KUNYE else ""}
     </div>
   </section>
 
@@ -876,7 +896,7 @@ def govde_uret(s: dict) -> str:
             f'        <details class="faq-item"><summary>{q}</summary><p>{c}</p></details>'
             for q, c in s["sss"])
         parcalar.append(f'''
-  <section class="section--alt">
+  <section class="section--alt" id="sss">
     <div class="container">
       <div class="section-head reveal"><span class="eyebrow">Merak Edilenler</span><h2>Sıkça sorulan sorular</h2></div>
       <div class="faq reveal">
@@ -916,6 +936,19 @@ TEKLIF_FORMU = """          <form class="teklif" hidden>
             <label>Gereken tarih <input name="tarih" type="date"></label>
           </form>
 """
+
+
+def benzer_isler(u: dict) -> str:
+    """En dar ortak etiketten siradaki dort is; halka oldugu icin her urun baglanti alir."""
+    gruplar = sorted((g for g in (etiket_urunleri(e) for e in u["etiketler"]) if len(g) > 4), key=len)
+    grup = gruplar[0] if gruplar else URUNLER
+    k = next(i for i, x in enumerate(grup) if x["slug"] == u["slug"])
+    secilen = [grup[(k + n) % len(grup)] for n in range(1, 5)]
+    return ('\n  <section class="section--alt">\n    <div class="container">\n'
+            '      <div class="section-head"><h2>Benzer işler</h2></div>\n'
+            '      <div class="product-grid">\n' + "\n".join(urun_karti(x) for x in secilen) +
+            '\n      </div>\n      <p class="katalog-tumu"><a class="btn btn-secondary" href="/urun/">'
+            'Tüm ürün kataloğu</a></p>\n    </div>\n  </section>\n')
 
 
 def urun_sayfasi(u: dict) -> str:
@@ -962,10 +995,7 @@ def urun_sayfasi(u: dict) -> str:
         '          <span class="tag">' + u["kategori"] + '</span>\n'
         '          <div class="price-badge price-badge--teklif">' + TEKLIF + '</div>\n'
         '          <span class="price-note">' + u["not"] + '</span>\n'
-        '          <p>Ankara\'daki atölyemizde üretiliyor. Ankara içi elden teslim, Türkiye geneli '
-        'kargo. Genellikle 3-7 gün içinde hazırlanıyor.</p>\n'
-        '          <p>Aynı ürünü farklı ölçü, renk ya da kişiye özel detayla da yapabiliyoruz. '
-        'Ne istediğinizi yazın, birlikte netleştirelim.</p>\n'
+        '          ' + urun_kunyesi(u) + '\n'
         '          <div class="hero-ctas"><a class="btn btn-primary" href="' + u["wa"] + '" target="_blank" rel="noopener">'
         'WhatsApp\'tan fiyat teklifi al</a>' + instagram_dugmesi() + '</div>\n'
         + TEKLIF_FORMU +
@@ -977,17 +1007,7 @@ def urun_sayfasi(u: dict) -> str:
         # ve Google hicbirini dizine almadi. Ture ozgu uretim anlatimi +
         # SSS burada eklenir; olgular sitenin kendi sayfalarindan gelir.
         + gorseller.urun(u['slug']) + urun_icerik(u) + uretim_notu_html(u) +
-        '\n  <section class="section--alt">\n    <div class="container">\n'
-        '      <div class="section-head reveal"><h2>Devamı</h2></div>\n'
-        '      <ul class="sayfa-liste reveal">\n'
-        + ('        <li><a href="/3d-harita-rota-maketi/">3D harita ve koşu rotası maketi</a></li>\n'
-           if "3d-harita" in u["etiketler"] else
-           '        <li><a href="/3d-baski-maket/">Araba ve motosiklet maketi yaptırma</a></li>\n'
-           if u["tur"] in ("maket", "set") or u["slug"] == "kisiye-ozel-araba-standi" else
-           '        <li><a href="/kisiye-ozel-3d-figur/">Kişiye özel 3D figür yaptırma</a></li>\n') +
-        '        <li><a href="/ankara-3d-baski/">Ankara\'da 3D baskı hizmeti</a></li>\n'
-        '        <li><a href="/urun/">Tüm ürün kataloğu</a></li>\n'
-        '      </ul>\n    </div>\n  </section>\n')
+        benzer_isler(u))
     return h + bas + govde + son
 
 

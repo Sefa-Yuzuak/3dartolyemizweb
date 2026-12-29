@@ -508,3 +508,16 @@ h2{font-size:clamp(1.5rem,3.2vw,2.05rem);}
 .mobile-menu-top,.mobile-menu nav,.mobile-menu-footer{width:100%;margin-inline:0;}
 .mobile-menu nav ul{gap:1.25rem;}
 .mobile-menu nav a{font-size:1.35rem;}
+
+/* Bilgi kutusu: hizmet ve urun sayfalarinin ilk ekraninda boy, sure, teslim. */
+.kunye{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.25rem;margin:1.25rem 0 0;padding:1rem 0;border-block:1px solid var(--line);max-width:640px;}
+.kunye div{min-width:0;}
+.kunye dt{font-size:.85rem;color:var(--ink-soft);}
+.kunye dd{margin:.1rem 0 0;font-weight:600;line-height:1.35;color:var(--ink);}
+.urun-bilgi .kunye{margin-block:1rem 1.25rem;}
+.soz{font-weight:600;color:var(--ink);margin:.9rem 0 0;}
+.hero--ana .soz{margin-top:.75rem;}
+@media (min-width:760px){.hero--sayfa .kunye{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;}}
+@media (max-width:639px){.hero--sayfa .btn-secondary{display:none;}}
+.urun-bilgi .tag{display:none;}
+.urun-bilgi .price-badge,.urun-bilgi .price-note{display:block;margin:0 0 .35rem;}

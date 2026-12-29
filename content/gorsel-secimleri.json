@@ -179,6 +179,12 @@
       "height": 424,
       "source": "2.png",
       "source_sha256": "be9f2391d78a68dfb41dbedd2f0c0f247d3c91ce99572318ab3f21227deeb152"
+    },
+    "figur-boyama-etkinligi": {
+      "src": "/assets/img/secimler/figur-boyama-etkinligi.webp",
+      "alt": "Figür boyama etkinliğimizde masada boya yapan katılımcılar",
+      "width": 1080,
+      "height": 1350
     }
   },
   "hizmetler": {
@@ -203,9 +209,9 @@
       "maket-boyama-oncesi"
     ],
     "dogum-gunu-boyama-atolyesi": [
+      "figur-boyama-etkinligi",
       "boyama-atolyesi-hazirlik",
-      "artopop-kutu-icerigi",
-      "figur-montaj-masasi"
+      "artopop-kutu-icerigi"
     ],
     "stl-dosyasi-bastirma": [
       "baski-parcalari",

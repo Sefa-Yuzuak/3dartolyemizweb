@@ -151,3 +151,12 @@ Site tarafındaki önizleme değişikliği tamamlandı; uygulama içi önbellek 
 - `assets/js/gallery.js` ve `scripts/galeri-html.py` artık sayfalarda kullanılmıyor; silinmedi.
 - Fiyat eklenmedi; iletişim çubuğu, paylaşım görseli ve geliştirici notu korundu. Geniş ekranda çubuk gizlenir, üstteki WhatsApp düğmesi kalır.
 - Geri dönüş: bu turun commit'ini `git revert`.
+
+## 2026-12-28 — Araştırma sonrası düzeltmeler: bilgi kutusu, ödeme sözü, ürün metni
+
+- Kaynak: `reports/Artolyemiz tasarım UX SEO GEO araştırması 2026-12-28.md`.
+- Hizmet sayfalarının ilk ekranında bilgi kutusu (`KUNYE`): boy, süre, boya, gereken. Değerlerin hepsi sayfada zaten yazılı olgular. Tamir ve modellemede kutu yok; harita boyu bilinmediği için yazılmadı.
+- "Modelin videosunu görüp onaylamadan ödeme almıyoruz" sözü ana sayfa, figür, maket, harita ve Sevgililer Günü sayfalarında öne alındı (`SSS_ODEME` ile aynı kural).
+- Figür sayfasına teslim süresi sorusu eklendi; doğum günü sayfası etkinlik fotoğrafıyla açılıyor.
+- Ürün sayfaları: 150 sayfada tekrar eden dört paragraf ve üç soru yerine bilgi kutusu, hizmet sayfasına bağlantı ve dört benzer iş. Sayfa başına ortak metin ortalama 155 → 25 kelime.
+- Geri dönüş: bu turun commit'ini `git revert`.
